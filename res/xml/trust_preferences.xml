@@ -45,7 +45,7 @@
         android:key="trust_category_warnings"
         android:title="@string/trust_notification_alerts_title">
 
-        <org.lineageos.lineageparts.widget.WallOfTextPreference
+        <com.cosmic.galaxy.widget.WallOfTextPreference
             android:icon="@drawable/ic_info"
             android:summary="@string/trust_warnings_alerts_intro" />
 

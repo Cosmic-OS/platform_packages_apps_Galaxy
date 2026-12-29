@@ -4,7 +4,7 @@
  */
 
 android_app {
-    name: "LineageParts",
+    name: "Galaxy",
 
     // Include SettingsLib and it's dependencies
     defaults: ["SettingsLibDefaults"],
@@ -21,7 +21,7 @@ android_app {
     certificate: "platform",
     system_ext_specific: true,
     privileged: true,
-    privapp_allowlist: "org.lineageos.lineageparts.xml",
+    privapp_allowlist: "com.cosmic.galaxy.xml",
 
     optimize: {
         optimize: true,

@@ -19,7 +19,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" >
 
-        <org.lineageos.lineageparts.notificationlight.ColorPickerView
+        <com.cosmic.galaxy.notificationlight.ColorPickerView
             android:id="@+id/color_picker_view"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -47,7 +47,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="0.5" />
 
-            <org.lineageos.lineageparts.notificationlight.ColorPanelView
+            <com.cosmic.galaxy.notificationlight.ColorPanelView
                 android:id="@+id/color_panel"
                 android:layout_width="0px"
                 android:layout_height="match_parent"

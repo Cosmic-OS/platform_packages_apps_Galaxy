@@ -5,7 +5,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="org.lineageos.lineageparts"
+    package="com.cosmic.galaxy"
     android:sharedUserId="android.uid.system"
     android:versionCode="1"
     android:versionName="1.0">
@@ -28,16 +28,16 @@
     <uses-permission android:name="lineageos.permission.MODIFY_PROFILES" />
 
     <protected-broadcast android:name="lineageos.platform.app.profiles.PROFILES_STATE_CHANGED" />
-    <protected-broadcast android:name="org.lineageos.lineageparts.PART_CHANGED" />
-    <protected-broadcast android:name="org.lineageos.lineageparts.REFRESH_PART" />
-    <protected-broadcast android:name="org.lineageos.lineageparts.gestures.UPDATE_SETTINGS" />
+    <protected-broadcast android:name="com.cosmic.galaxy.PART_CHANGED" />
+    <protected-broadcast android:name="com.cosmic.galaxy.REFRESH_PART" />
+    <protected-broadcast android:name="com.cosmic.galaxy.gestures.UPDATE_SETTINGS" />
 
     <application
         android:defaultToDeviceProtectedStorage="true"
         android:directBootAware="true"
         android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/lineageparts_title"
+        android:label="@string/galaxy_title"
         android:supportsRtl="true"
         android:theme="@style/Theme.SubSettingsBase.Expressive">
 
@@ -51,7 +51,7 @@
             </intent-filter>
             <meta-data
                 android:name="org.lineageos.settings.summary.receiver"
-                android:value="org.lineageos.lineageparts.PartsUpdater" />
+                android:value="com.cosmic.galaxy.PartsUpdater" />
         </activity>
 
         <receiver
@@ -75,7 +75,7 @@
 
         <provider
             android:name=".search.LineagePartsSearchIndexablesProvider"
-            android:authorities="org.lineageos.lineageparts"
+            android:authorities="com.cosmic.galaxy"
             android:exported="true"
             android:grantUriPermissions="true"
             android:multiprocess="false"
@@ -92,7 +92,7 @@
             android:label="@string/accessories_title"
             android:targetActivity="PartsActivity">
             <intent-filter>
-                <action android:name="org.lineageos.lineageparts.ACCESSORIES_SETTINGS" />
+                <action android:name="com.cosmic.galaxy.ACCESSORIES_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity-alias>
@@ -135,7 +135,7 @@
             android:label="@string/charging_control_title"
             android:targetActivity="PartsActivity">
             <intent-filter>
-                <action android:name="org.lineageos.lineageparts.CHARGING_CONTROL_SETTINGS" />
+                <action android:name="com.cosmic.galaxy.CHARGING_CONTROL_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity-alias>
@@ -148,7 +148,7 @@
             android:targetActivity="PartsActivity">
             <intent-filter>
                 <action android:name="com.android.settings.action.IA_SETTINGS" />
-                <action android:name="org.lineageos.lineageparts.LIVEDISPLAY_SETTINGS" />
+                <action android:name="com.cosmic.galaxy.LIVEDISPLAY_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
             <meta-data
@@ -176,7 +176,7 @@
             android:targetActivity="PartsActivity">
             <intent-filter>
                 <action android:name="com.android.settings.action.IA_SETTINGS" />
-                <action android:name="org.lineageos.lineageparts.BUTTON_SETTINGS" />
+                <action android:name="com.cosmic.galaxy.BUTTON_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
 
@@ -210,7 +210,7 @@
             android:targetActivity="PartsActivity">
             <intent-filter>
                 <action android:name="com.android.settings.action.IA_SETTINGS" />
-                <action android:name="org.lineageos.lineageparts.PROFILES_SETTINGS" />
+                <action android:name="com.cosmic.galaxy.PROFILES_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
 
@@ -240,7 +240,7 @@
             android:exported="true"
             android:targetActivity="PartsActivity">
             <intent-filter>
-                <action android:name="org.lineageos.lineageparts.DISPLAY_ROTATION" />
+                <action android:name="com.cosmic.galaxy.DISPLAY_ROTATION" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity-alias>
@@ -253,7 +253,7 @@
             android:targetActivity="PartsActivity">
             <intent-filter>
                 <action android:name="com.android.settings.action.IA_SETTINGS" />
-                <action android:name="org.lineageos.lineageparts.STATUS_BAR_SETTINGS" />
+                <action android:name="com.cosmic.galaxy.STATUS_BAR_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
 
@@ -285,7 +285,7 @@
             android:targetActivity="PartsActivity">
             <intent-filter>
                 <action android:name="com.android.settings.action.IA_SETTINGS" />
-                <action android:name="org.lineageos.lineageparts.TOUCHSCREEN_GESTURE_SETTINGS" />
+                <action android:name="com.cosmic.galaxy.TOUCHSCREEN_GESTURE_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
 
@@ -311,7 +311,7 @@
             android:targetActivity="PartsActivity">
             <intent-filter>
                 <action android:name="com.android.settings.action.IA_SETTINGS" />
-                <action android:name="org.lineageos.lineageparts.TRUST_INTERFACE" />
+                <action android:name="com.cosmic.galaxy.TRUST_INTERFACE" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
 
@@ -361,7 +361,7 @@
             android:label="@string/egg_title"
             android:theme="@style/EggStyle">
             <intent-filter>
-                <action android:name="org.lineageos.lineageparts.EASTER_EGG" />
+                <action android:name="com.cosmic.galaxy.EASTER_EGG" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="com.android.internal.category.PLATLOGO" />
             </intent-filter>

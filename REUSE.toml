@@ -2,9 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 
 version = 1
-SPDX-PackageName = "LineageParts"
-SPDX-PackageSupplier = "The LineageOS Project"
-SPDX-PackageDownloadLocation = "https://github.com/LineageOS/android_packages_apps_LineageParts"
+SPDX-PackageName = "Galaxy"
+SPDX-PackageSupplier = "Cosmic-OS"
+SPDX-PackageDownloadLocation = "https://github.com/Cosmic-OS/platform_packages_apps_Galaxy"
 
 [[annotations]]
 path = "res/drawable-nodpi/color_mode_preview.jpg"
