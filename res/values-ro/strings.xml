@@ -455,23 +455,6 @@
     <string name="contributions_info_msg"><![CDATA[<b>Total contribuitori:</b> <xliff:g id="total_contributors">%1$s</xliff:g><br/><br/>
                  <b>Total commit-uri:</b> <xliff:g id="total_commits">%2$s</xliff:g><br/><br/>
                  <b>Ultima actualizare:</b> <xliff:g id="date">%3$s</xliff:g>]]></string>
-    <string name="anonymous_statistics_title">Statistici LineageOS</string>
-    <string name="anonymous_statistics_summary">Ajutați la îmbunătățirea lui LineageOS prin optarea pentru raportarea anonimă de statistici</string>
-    <string name="anonymous_statistics_warning_title">Despre</string>
-    <string name="anonymous_statistics_warning">Optând să trimiteți Statistici LineageOS, le permiteți dezvoltatorilor LineageOS
-        să primească date ne-personale pentru a urmări instalările unice la o gamă mare de dispozitive. Informația transmisă include un identificator unic,
-        care nu vă compromite intimitatea sau datele personale. Datele sunt trimise la fiecare pornire a dispozitivului.\n\nPentru a vedea un exemplu de date ce se trimit, apăsați pe Previzualizare Date.</string>
-    <string name="enable_reporting_title">Activare raportare</string>
-    <string name="preview_data_title">Previzualizare date</string>
-    <string name="view_stats_title">Vedeți statistici</string>
-    <string name="anonymous_learn_more">Aflați mai multe</string>
-    <string name="preview_id_title">ID unic</string>
-    <string name="preview_device_title">Dispozitiv</string>
-    <string name="preview_version_title">Versiune</string>
-    <string name="preview_country_title">Țară</string>
-    <string name="preview_carrier_title">Operator</string>
-    <string name="stats_collection_title">Colectarea de statistici</string>
-    <string name="stats_collection_summary">Permiteți ca măsurătorile instalării și statisticile dispozitivului să fie colectate</string>
     <string name="accelerometer_title">Rotire automată a ecranului</string>
     <string name="display_rotation_title">Setări de rotaţie</string>
     <string name="display_rotation_enabled">Auto-rotaţia este activată</string>

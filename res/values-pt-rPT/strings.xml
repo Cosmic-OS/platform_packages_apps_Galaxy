@@ -455,21 +455,6 @@
     <string name="contributions_info_msg"><![CDATA[<b>Total de colaboradores:</b> <xliff:g id="total_contributors">%1$s</xliff:g><br/><br/>
                  <b>Total de contribuições:</b> <xliff:g id="total_commits">%2$s</xliff:g><br/><br/>
                  <b>Última atualização:</b> <xliff:g id="date">%3$s</xliff:g>]]></string>
-    <string name="anonymous_statistics_title">Estatísticas LineageOS</string>
-    <string name="anonymous_statistics_summary">Ajude a melhorar a LineageOS optando por ativar o envio do relatório de estatísticas anónimas</string>
-    <string name="anonymous_statistics_warning_title">Acerca de</string>
-    <string name="anonymous_statistics_warning">Optar pelo envio de estatísticas LineageOS vai permitir que dados não pessoais sejam transmitidos aos desenvolvedores da LineageOS, para rastrearem instalações nos dispositivos. As informações submetidas incluem um identificador único, que não compromete a sua privacidade ou dados pessoais. Os dados são enviados durante cada inicialização.\n\nPara um exemplo dos dados que são enviados, toque em \'Pré-visualizar dados\'.</string>
-    <string name="enable_reporting_title">Ativar relatório</string>
-    <string name="preview_data_title">Pré-visualizar dados</string>
-    <string name="view_stats_title">Ver estatísticas</string>
-    <string name="anonymous_learn_more">Saber mais</string>
-    <string name="preview_id_title">Identificação única</string>
-    <string name="preview_device_title">Dispositivo</string>
-    <string name="preview_version_title">Versão</string>
-    <string name="preview_country_title">País</string>
-    <string name="preview_carrier_title">Operadora</string>
-    <string name="stats_collection_title">Coleção de estatísticas</string>
-    <string name="stats_collection_summary">Permitir a recolha de estatísticas de instalações e do dispositivo</string>
     <string name="accelerometer_title">Rodar ecrã automaticamente</string>
     <string name="display_rotation_title">Definições de rotação</string>
     <string name="display_rotation_enabled">A rotação automática está ativada</string>

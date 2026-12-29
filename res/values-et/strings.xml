@@ -391,24 +391,6 @@
     <string name="contributions_info_msg"><![CDATA[<b>Panustajaid kokku:</b> <xliff:g id="total_contributors">%1$s</xliff:g><br/><br/>
                  <b>Commite kokku:</b> <xliff:g id="total_commits">%2$s</xliff:g><br/><br/>
                  <b>Viimane uuendus:</b> <xliff:g id="date">%3$s</xliff:g>]]></string>
-    <string name="anonymous_statistics_title">LineageOS\'i statistika</string>
-    <string name="anonymous_statistics_summary">Aita LineageOS\'i paremaks teha, lülitades sisse anonüümse statistika raporteerimise</string>
-    <string name="anonymous_statistics_warning_title">Teave</string>
-    <string name="anonymous_statistics_warning">Lülitades sisse LineageOS\'i statistika, lubad sa isikustamata teabe saatmist
-        LineageOS\'i arendajatele, et nad saaksid jälgida seadmepõhiselt unikaalseid paigaldusi. Saadetud teabe hulgas on unikaalne identifikaator,
-        mis ei ohusta sinu privaatsust ega isiklikke andmeid. Teave saadetakse igal käivitusel.\n\nEt näha saadetavate andmete näidet, koputa valikul
-andmete eelvaade.</string>
-    <string name="enable_reporting_title">Luba raporteerimine</string>
-    <string name="preview_data_title">Andmete eelvaade</string>
-    <string name="view_stats_title">Vaata statistikat</string>
-    <string name="anonymous_learn_more">Lisateave</string>
-    <string name="preview_id_title">Kordumatu ID</string>
-    <string name="preview_device_title">Seade</string>
-    <string name="preview_version_title">Versioon</string>
-    <string name="preview_country_title">Riik</string>
-    <string name="preview_carrier_title">Operaator</string>
-    <string name="stats_collection_title">Andmete kogumine</string>
-    <string name="stats_collection_summary">Luba installimõõdikute ja seadme statistika kogumist</string>
     <string name="accelerometer_title">Pööra ekraani automaatselt</string>
     <string name="display_rotation_title">Pööramise seaded</string>
     <string name="display_rotation_enabled">Automaatne pööramine lubatud</string>
