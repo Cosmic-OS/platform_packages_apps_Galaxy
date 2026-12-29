@@ -299,7 +299,7 @@
     <string name="trust_feature_security_patches_value_base">平台：%1$s\n廠商：%2$s</string>
     <string name="trust_feature_security_patches_value_new">已是最新版本</string>
     <string name="trust_feature_security_patches_value_medium">幾個月未更新</string>
-    <string name="trust_feature_security_patches_explain">Google 和 SoC 廠商會每月發佈安全性修補程式，用以修復可能會被惡意應用程式利用、繞過安全限制對您的裝置造成暫時或永久損壞的漏洞。\n由 Google 發布的安全修補每月都會統一更新，但廠商專屬代碼則只由裝置製造商提供。\n要保證您的裝置安全，請使用最新的 LineageOS 版本。</string>
+    <string name="trust_feature_security_patches_explain">Google 和 SoC 廠商會每月發佈安全性修補程式，用以修復可能會被惡意應用程式利用、繞過安全限制對您的裝置造成暫時或永久損壞的漏洞。\n由 Google 發布的安全修補每月都會統一更新，但廠商專屬代碼則只由裝置製造商提供。\n要保證您的裝置安全，請使用最新的 Cosmic-OS 版本。</string>
     <string name="trust_feature_encryption">加密</string>
     <string name="trust_feature_encryption_value_enabled">已啟用</string>
     <string name="trust_feature_encryption_value_disabled">已停用</string>

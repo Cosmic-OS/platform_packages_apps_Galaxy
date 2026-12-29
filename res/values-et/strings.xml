@@ -449,7 +449,7 @@
     <string name="trust_feature_security_patches_value_new">Ajakohane</string>
     <string name="trust_feature_security_patches_value_medium">Paar kuud vana</string>
     <string name="trust_feature_security_patches_value_old">Vananenud</string>
-    <string name="trust_feature_security_patches_explain">Google väljastab iga kuu turvapaikasid koostöös SoC tarnijatega, parandamaks vigu, mida võivad pahatahtlikud rakendused ära kasutada, et pääseda mööda turvapiirangutest ning põhjustada püsivat kahju sinu seadmele. Paigad, mille Google väljastab rakendatakse iga kuu kõikidele toetatud seadmetele, aga omandiõigustega koodile saab paiku määrata ainult sinu seadme tootja. Et hoida oma seade turvalisena, veendu, et sinu LineageOS järk on alati kaasaegne ning (võimalusel) veendu, et sinu tarnija tõmmis on uuendatud LineageOS\'i poolt viimasena soovitatud versioonile.</string>
+    <string name="trust_feature_security_patches_explain">Google väljastab iga kuu turvapaikasid koostöös SoC tarnijatega, parandamaks vigu, mida võivad pahatahtlikud rakendused ära kasutada, et pääseda mööda turvapiirangutest ning põhjustada püsivat kahju sinu seadmele. Paigad, mille Google väljastab rakendatakse iga kuu kõikidele toetatud seadmetele, aga omandiõigustega koodile saab paiku määrata ainult sinu seadme tootja. Et hoida oma seade turvalisena, veendu, et sinu Cosmic-OS järk on alati kaasaegne ning (võimalusel) veendu, et sinu tarnija tõmmis on uuendatud Cosmic-OS\'i poolt viimasena soovitatud versioonile.</string>
     <string name="trust_feature_encryption">Krüpteerimine</string>
     <string name="trust_feature_encryption_value_enabled">Lubatud</string>
     <string name="trust_feature_encryption_value_nolock">Vajab turvalist lukustuskuva</string>

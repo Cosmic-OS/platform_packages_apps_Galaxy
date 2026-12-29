@@ -73,7 +73,7 @@ public class OctopusDrawable extends Drawable {
                     14f, 2f);
         }
 
-        mEyeLogo = context.getResources().getDrawable(R.drawable.logo_lineage, context.getTheme());
+        mEyeLogo = context.getResources().getDrawable(R.drawable.logo_cosmic, context.getTheme());
     }
 
     public void setSizePx(int size) {

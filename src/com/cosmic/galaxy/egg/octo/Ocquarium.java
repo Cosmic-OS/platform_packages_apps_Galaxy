@@ -24,7 +24,7 @@ public class Ocquarium extends Activity {
         super.onCreate(savedInstanceState);
         final float dp = getResources().getDisplayMetrics().density;
 
-        getWindow().setBackgroundDrawableResource(R.drawable.octo_bg_lineage);
+        getWindow().setBackgroundDrawableResource(R.drawable.octo_bg_cosmic);
 
         FrameLayout bg = new FrameLayout(this);
         setContentView(bg);

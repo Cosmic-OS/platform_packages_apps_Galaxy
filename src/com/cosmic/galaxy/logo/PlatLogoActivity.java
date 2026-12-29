@@ -51,13 +51,13 @@ public class PlatLogoActivity extends Activity {
         private int mDarkest;
         private float mOffset;
 
-        // LineageOS logo drawable
+        // Cosmic-OS logo drawable
         private final Drawable mLogo;
 
         public PBackground(Context context) {
             randomizePalette();
-            // LineageOS logo
-            mLogo = context.getResources().getDrawable(R.drawable.logo_lineage, context.getTheme());
+            // Cosmic-OS logo
+            mLogo = context.getResources().getDrawable(R.drawable.logo_cosmic, context.getTheme());
             mLogo.setColorFilter(new ColorMatrixColorFilter(WHITE)); // apply color filter
             mLogo.setBounds(0, 0, 360, 180); // Aspect ratio 2:1
         }
@@ -150,45 +150,12 @@ public class PlatLogoActivity extends Activity {
             paint.setColor(0xFF000000 | mPalette[(mDarkest + 1) % mPalette.length]);
             canvas.drawOval(-mRadius, -mRadius, mRadius, mRadius, paint);
 
-            /* Draw the logo outline
-             * Sort of hacky. The Lineage logo can be built with a bunch of circles.
-             * This draws circles we need and clips off unnecessary parts.
-             */
+            // round outline behind the logo
             paint.setColor(mPalette[mDarkest]);
-            // Draw the logo "arms"
-            canvas.save();
-            {
-                paint.setStyle(Paint.Style.STROKE);
-                paint.setStrokeWidth(inner_w * 0.82f);
-                // clip only what we want to see
-                canvas.clipRect(-100 * mRadius / BASE_SCALE, -20 * mRadius / BASE_SCALE,
-                                100 * mRadius / BASE_SCALE, 30 * mRadius / BASE_SCALE);
-                canvas.translate(0, 239 * mRadius / BASE_SCALE);
-                canvas.drawCircle(0, 0, mRadius * 4.8f, paint);
-            }
-            canvas.restore();
-
-            // center circle outline
             paint.setStyle(Paint.Style.FILL);
-            canvas.drawCircle(0, 0, mRadius * 1.3f, paint);
+            canvas.drawCircle(0, 0, mRadius * 2.1f, paint);
 
-            // left circle outline
-            canvas.save();
-            {
-                canvas.translate(-112.5f * mRadius / BASE_SCALE, 28 * mRadius / BASE_SCALE);
-                canvas.drawCircle(0, 0, mRadius * 0.74f, paint);
-            }
-            canvas.restore();
-
-            // right circle outline
-            canvas.save();
-            {
-                canvas.translate(112.5f * mRadius / BASE_SCALE, 28 * mRadius / BASE_SCALE);
-                canvas.drawCircle(0, 0, mRadius * 0.74f, paint);
-            }
-            canvas.restore();
-
-            // Draw LineageOS Logo drawable
+            // Draw Cosmic-OS logo drawable
             canvas.save();
             {
                 canvas.translate((-360 / 2f) * mRadius / BASE_SCALE,

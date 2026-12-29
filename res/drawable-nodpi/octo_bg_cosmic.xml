@@ -6,8 +6,8 @@
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <gradient android:angle="-90"
-        android:startColor="#FF167c80"
-        android:endColor="#FF084A4C"
+        android:startColor="#FF5F46FF"
+        android:endColor="#FF150B45"
         android:type="linear"
         />
 </shape>
