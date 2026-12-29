@@ -385,11 +385,6 @@
     <string name="network_traffic_disabled_clock">Nätverkstrafiken avstängd till följd av klockans position</string>
     <string name="protected_apps_manager_title">Skyddade appar</string>
     <string name="protected_apps_manager_summary">Hantera vilka appar som göms bakom ett säkert lås</string>
-    <string name="contributors_cloud_fragment_title">Bidragsgivare</string>
-    <string name="contributors_cloud_loading_message">Laddar bidragsgivardata\u2026</string>
-    <string name="contributors_cloud_failed_message">Det gick inte att läsa in bidragsgivardata</string>
-    <string name="contributor_info_menu">Bidragsgivarinformation</string>
-    <string name="contributions_info_menu">Bidragsinformation</string>
     <string name="accelerometer_title">Rotera skärmen automatiskt</string>
     <string name="display_rotation_unit">grader</string>
     <string name="display_lockscreen_rotation_title">Rotera låsskärmen</string>

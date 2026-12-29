@@ -371,11 +371,6 @@
     <string name="network_traffic_disabled_clock">Tráfico de red desactivado debido a la ubicación del reloj</string>
     <string name="protected_apps_manager_title">Aplicaciones protegidas</string>
     <string name="protected_apps_manager_summary">Gestionar que aplicaciones se ocultarán detrás de un bloqueo seguro</string>
-    <string name="contributors_cloud_fragment_title">Colaboradores</string>
-    <string name="contributors_cloud_loading_message">Cargando datos de colaboradores\u2026</string>
-    <string name="contributors_cloud_failed_message">No se pueden cargar los datos de colaboradores</string>
-    <string name="contributor_info_menu">Información del colaborador</string>
-    <string name="contributions_info_menu">Información de las contribuciones</string>
     <string name="accelerometer_title">Rotación automática de la pantalla</string>
     <string name="display_rotation_title">Ajustes de rotación</string>
     <string name="display_rotation_enabled">Rotación automática activada</string>

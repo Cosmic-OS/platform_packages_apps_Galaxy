@@ -278,7 +278,6 @@
     <string name="network_traffic_show_units_on">Укл</string>
     <string name="network_traffic_show_units_compact">Кампактна</string>
     <string name="network_traffic_show_units_summary">Паказваць хуткасць перадачы даных у панэлі стану</string>
-    <string name="contributions_info_menu">Агульная статыстыка</string>
     <string name="accelerometer_title">Аўтапаварот экрана</string>
     <string name="display_rotation_enabled">Аўтапаварот уключаны</string>
     <string name="display_rotation_disabled">Аўтапаварот адключаны</string>

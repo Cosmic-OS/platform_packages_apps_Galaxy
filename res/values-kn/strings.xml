@@ -361,11 +361,6 @@
     <string name="network_traffic_disabled_clock">ಗಡಿಯಾರ ಸ್ಥಾನದಿಂದ ಜಾಲಗತಿ ವಿವರ ಅಶಕ್ತ</string>
     <string name="protected_apps_manager_title">ರಕ್ಷಿತ ಆಪ್ಗಳು</string>
     <string name="protected_apps_manager_summary">ಸುರಕ್ಷಿತ ಬೀಗದ ಹಿಂದೆ ಅಡಗಿರುವ ಆಪ್ಗಳನ್ನು ನಿರ್ವಹಿಸು</string>
-    <string name="contributors_cloud_fragment_title">ನೆರವಾದವರು</string>
-    <string name="contributors_cloud_loading_message">ನೆರವಾದವರ ದತ್ತಾಂಶವನ್ನು ಭರಿಸುತ್ತಿದೆ\u2026</string>
-    <string name="contributors_cloud_failed_message">ನೆರವಾದವರ ದತ್ತಾಂಶವನ್ನು ಭರಿಸಲಾಗುತ್ತಿಲ್ಲ</string>
-    <string name="contributor_info_menu">ನೆರವಾದವರ ಮಾಹಿತಿ</string>
-    <string name="contributions_info_menu">ನೆರವುಗಳ ಮಾಹಿತಿ</string>
     <string name="accelerometer_title">ಪರದೆ ಸ್ವಯಂ ಆವರ್ತಿಸು</string>
     <string name="display_rotation_title">ಆವರ್ತನೆಯ ಅಳವಡಿಕೆಗಳು</string>
     <string name="display_rotation_enabled">ಸ್ವಯಂ-ಆವರ್ತನೆ ಸಶಕ್ತ</string>

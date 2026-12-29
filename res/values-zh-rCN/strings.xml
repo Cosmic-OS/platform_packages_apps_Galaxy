@@ -423,17 +423,6 @@
     <string name="network_traffic_disabled_clock">由于时钟位置，网络流量被禁用</string>
     <string name="protected_apps_manager_title">受保护的应用</string>
     <string name="protected_apps_manager_summary">管理安全锁隐藏的应用</string>
-    <string name="contributors_cloud_fragment_title">贡献者</string>
-    <string name="contributors_cloud_loading_message">正在载入贡献者数据\u2026</string>
-    <string name="contributors_cloud_failed_message">无法读取贡献者数据</string>
-    <string name="contributor_info_menu">贡献者信息</string>
-    <string name="contributor_info_msg"><![CDATA[<b>名字:</b> <xliff:g id="name">%1$s</xliff:g><br/><br/>
-                 <b>昵称:</b> <xliff:g id="nick">%2$s</xliff:g><br/><br/>
-                 <b>提交:</b> <xliff:g id="commits">%3$s</xliff:g>]]></string>
-    <string name="contributions_info_menu">贡献信息</string>
-    <string name="contributions_info_msg"><![CDATA[<b>贡献者总数:</b> <xliff:g id="total_contributors">%1$s</xliff:g><br/><br/>
-                 <b>提交总数:</b> <xliff:g id="total_commits">%2$s</xliff:g><br/><br/>
-                 <b>上次更新:</b> <xliff:g id="date">%3$s</xliff:g>]]></string>
     <string name="accelerometer_title">自动旋转屏幕</string>
     <string name="display_rotation_title">旋转设置</string>
     <string name="display_rotation_enabled">启用自动旋转</string>

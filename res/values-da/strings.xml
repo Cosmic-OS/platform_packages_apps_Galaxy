@@ -399,14 +399,6 @@
     <string name="network_traffic_show_units_summary">Hvor vidt trafikmåle-enheder skal vises i statusbjælken</string>
     <string name="protected_apps_manager_title">Beskyttede apps</string>
     <string name="protected_apps_manager_summary">Håndtér, hvilke apps, der er skjult bag en sikker lås</string>
-    <string name="contributors_cloud_fragment_title">Bidragydere</string>
-    <string name="contributors_cloud_loading_message">Indlæser bidragyderdata\u2026</string>
-    <string name="contributors_cloud_failed_message">Kan ikke indlæse bidragyderdata</string>
-    <string name="contributor_info_menu">Bidragyderinfo</string>
-    <string name="contributor_info_msg"><![CDATA[<b>Navn:</b> <xliff:g id="name">%1$s</xliff:g><br/><br/>
-                 <b>Nick:</b> <xliff:g id="nick">%2$s</xliff:g><br/><br/>
-                 <b>Forpligter sig:</b> <xliff:g id="commits">%3$s</xliff:g>]]></string>
-    <string name="contributions_info_menu">Bidrag-info</string>
     <string name="accelerometer_title">Automatisk rotation af skærmen</string>
     <string name="display_rotation_title">Rotationsindstillinger</string>
     <string name="display_rotation_enabled">Auto-rotation er aktiveret</string>

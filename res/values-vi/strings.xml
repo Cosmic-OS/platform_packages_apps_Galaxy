@@ -444,17 +444,6 @@
     <string name="network_traffic_disabled_clock">Lưu lượng mạng bị vô hiệu hóa do vị trí đồng hồ</string>
     <string name="protected_apps_manager_title">Các ứng dụng được bảo vệ</string>
     <string name="protected_apps_manager_summary">Quản lý các ứng dụng được ẩn sau khóa an toàn</string>
-    <string name="contributors_cloud_fragment_title">Những người đóng góp</string>
-    <string name="contributors_cloud_loading_message">Đang tải dữ liệu của người đóng góp\u2026</string>
-    <string name="contributors_cloud_failed_message">Không thể tải dữ liệu của người đóng góp</string>
-    <string name="contributor_info_menu">Thông tin người đóng góp</string>
-    <string name="contributor_info_msg"><![CDATA[<b>Tên:</b> <xliff:g id="name">%1$s</xliff:g><br/><br/>
-                 <b>Biệt danh:</b> <xliff:g id="nick">%2$s</xliff:g><br/><br/>
-                 <b>Đóng góp:</b> <xliff:g id="commits">%3$s</xliff:g>]]></string>
-    <string name="contributions_info_menu">Thông tin đóng góp</string>
-    <string name="contributions_info_msg"><![CDATA[<b>Tổng những người đóng góp:</b> <xliff:g id="total_contributors">%1$s</xliff:g><br/><br/>
-                 <b>Tổng đóng góp:</b> <xliff:g id="total_commits">%2$s</xliff:g><br/><br/>
-                 <b>Cập nhật mới nhất:</b> <xliff:g id="date">%3$s</xliff:g>]]></string>
     <string name="accelerometer_title">Tự động xoay màn hình</string>
     <string name="display_rotation_title">Cài đặt xoay</string>
     <string name="display_rotation_enabled">Tự động xoay được bật</string>

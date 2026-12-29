@@ -444,17 +444,6 @@
     <string name="network_traffic_disabled_clock">Omrežni promet je onemogočen zaradi položaja ure</string>
     <string name="protected_apps_manager_title">Zaščitene aplikacije</string>
     <string name="protected_apps_manager_summary">Upravljajte, katere aplikacije so skrite z varnim zaklepanjem</string>
-    <string name="contributors_cloud_fragment_title">Sodelavci</string>
-    <string name="contributors_cloud_loading_message">Nalaganje podatkov o sodelavcih \u2026</string>
-    <string name="contributors_cloud_failed_message">Podatkov o sodelavcih ni mogoče naložiti</string>
-    <string name="contributor_info_menu">Podatki o sodelavcih</string>
-    <string name="contributor_info_msg"><![CDATA[<b>Ime:</b> <xliff:g id="name">%1$s</xliff:g><br/><br/>
-                 <b>Vzdevek:</b> <xliff:g id="nick">%2$s</xliff:g><br/><br/>
-                 <b>Prispevki:</b> <xliff:g id="commits">%3$s</xliff:g>]]></string>
-    <string name="contributions_info_menu">Podatki o sodelavcih</string>
-    <string name="contributions_info_msg"><![CDATA[<b>Skupaj sodelavcev:</b> <xliff:g id="total_contributors">%1$s</xliff:g><br/><br/>
-                 <b>Skupaj prispevkov:</b> <xliff:g id="total_commits">%2$s</xliff:g><br/><br/>
-                 <b>Zadnja posodobitev:</b> <xliff:g id="date">%3$s</xliff:g>]]></string>
     <string name="accelerometer_title">Samodejno zasukaj zaslon</string>
     <string name="display_rotation_title">Nastavitve sukanja</string>
     <string name="display_rotation_enabled">Samodejno sukanje je omogočeno</string>

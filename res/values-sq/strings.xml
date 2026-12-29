@@ -421,17 +421,6 @@
     <string name="network_traffic_disabled_clock">Treguesi i trafikut të rrjetit u hoq për shkak të pozicionit të orës</string>
     <string name="protected_apps_manager_title">Aplikacionet e mbrojtura</string>
     <string name="protected_apps_manager_summary">Cakto cilat aplikacione qëndrojnë të fshehura mbrapa një bllokimi të sigurtë</string>
-    <string name="contributors_cloud_fragment_title">Kontribuesit</string>
-    <string name="contributors_cloud_loading_message">Duke ngarkuar të dhënat e kontribuesve\u2026</string>
-    <string name="contributors_cloud_failed_message">Të dhënat e kontribuesve nuk mund të ngarkohen</string>
-    <string name="contributor_info_menu">Informacion rreth kontribuesit</string>
-    <string name="contributor_info_msg"><![CDATA[<b>Emri:</b> <xliff:g id="name">%1$s</xliff:g><br/><br/>
-                 <b>Nofka:</b> <xliff:g id="nick">%2$s</xliff:g><br/><br/>
-                 <b>Kryen:</b> <xliff:g id="commits">%3$s</xliff:g>]]></string>
-    <string name="contributions_info_menu">Informacion rreth kontribimeve</string>
-    <string name="contributions_info_msg"><![CDATA[<b>Kontribuesit total:</b> <xliff:g id="total_contributors">%1$s</xliff:g><br/><br/>
-                 <b>Totali i angazhimeve:</b> <xliff:g id="total_commits">%2$s</xliff:g><br/><br/>
-                 <b>Përditësimet e fundit:</b> <xliff:g id="date">%3$s</xliff:g>]]></string>
     <string name="accelerometer_title">Rrotullo automatikisht ekranin</string>
     <string name="display_rotation_title">Parametrat e rrotullimit</string>
     <string name="display_rotation_enabled">Rrotullimi automatik është i aktivizuar</string>

@@ -366,11 +366,6 @@
     <string name="network_traffic_disabled_clock">Netwurkferkearsyndikator útskeakele fanwegen klokposysje</string>
     <string name="protected_apps_manager_title">Beskerme apps</string>
     <string name="protected_apps_manager_summary">Beheare hokker apps beskerme binne</string>
-    <string name="contributors_cloud_fragment_title">Meiwurkers</string>
-    <string name="contributors_cloud_loading_message">Ynformaasje oer meiwurkers lade\u2026</string>
-    <string name="contributors_cloud_failed_message">Kin ynformaasje oer meiwurkers net lade</string>
-    <string name="contributor_info_menu">Meiwurkersynformaasje</string>
-    <string name="contributions_info_menu">Meiwurkersynformaasje</string>
     <string name="accelerometer_title">Skerm automatysk draaie</string>
     <string name="display_rotation_title">Rotaasje-ynstellingen</string>
     <string name="display_rotation_enabled">Auto-rotaasje is ynskeakele</string>

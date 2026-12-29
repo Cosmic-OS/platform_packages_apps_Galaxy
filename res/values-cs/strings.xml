@@ -412,17 +412,6 @@
     <string name="network_traffic_disabled_clock">Síťový provoz se nezobrazí kvůli umístění hodin</string>
     <string name="protected_apps_manager_title">Chráněné aplikace</string>
     <string name="protected_apps_manager_summary">Spravovat, které aplikace jsou skryté za bezpečnostním zámkem</string>
-    <string name="contributors_cloud_fragment_title">Přispěvatelé</string>
-    <string name="contributors_cloud_loading_message">Načítání přispěvatelů\u2026</string>
-    <string name="contributors_cloud_failed_message">Nelze načíst data přispěvatelů</string>
-    <string name="contributor_info_menu">Informace přispěvatele</string>
-    <string name="contributor_info_msg"><![CDATA[<b>Jméno:</b> <xliff:g id="name">%1$s</xliff:g><br/><br/>
-                 <b>Přezdívka:</b> <xliff:g id="nick">%2$s</xliff:g><br/><br/>
-                 <b>Potvrzení:</b> <xliff:g id="commits">%3$s</xliff:g>]]></string>
-    <string name="contributions_info_menu">Informace o přispěvatelích</string>
-    <string name="contributions_info_msg"><![CDATA[<b>Celkem přispěvatelů:</b> <xliff:g id="total_contributors">%1$s</xliff:g><br/><br/>
-                 <b>Celkem příspěvků:</b> <xliff:g id="total_commits">%2$s</xliff:g><br/><br/>
-                 <b>Poslední aktualizace:</b> <xliff:g id="date">%3$s</xliff:g>]]></string>
     <string name="accelerometer_title">Automatické otočení obrazovky</string>
     <string name="display_rotation_title">Nastavení otáčení</string>
     <string name="display_rotation_enabled">Automatické otáčení povoleno</string>

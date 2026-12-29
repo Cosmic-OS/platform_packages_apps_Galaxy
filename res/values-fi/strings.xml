@@ -381,17 +381,6 @@
     <string name="network_traffic_disabled_clock">Verkkoliikenne poistettu käytöstä kellon sijainnin vuoksi</string>
     <string name="protected_apps_manager_title">Suojatut sovellukset</string>
     <string name="protected_apps_manager_summary">Hallitse mitkä sovellukset ovat turvallisen lukituksen takana</string>
-    <string name="contributors_cloud_fragment_title">Kehittäjät</string>
-    <string name="contributors_cloud_loading_message">Ladataan kehittäjädataa\u2026</string>
-    <string name="contributors_cloud_failed_message">Kehittäjien tietoja ei voitu ladata</string>
-    <string name="contributor_info_menu">Kehittäjän tiedot</string>
-    <string name="contributor_info_msg"><![CDATA[<b>Nimi:</b> <xliff:g id="name">%1$s</xliff:g><br/><br/>
-                 <b>Nimimerkki:</b> <xliff:g id="nick">%2$s</xliff:g><br/><br/>
-                 <b>Muutokset:</b> <xliff:g id="commits">%3$s</xliff:g>]]></string>
-    <string name="contributions_info_menu">Kehittäjien tiedot</string>
-    <string name="contributions_info_msg"><![CDATA[<b>Kehittäjiä yhteensä:</b> <xliff:g id="total_contributors">%1$s</xliff:g><br/><br/>
-                 <b>Muutoksia yhteensä:</b> <xliff:g id="total_commits">%2$s</xliff:g><br/><br/>
-                 <b>Päivitetty:</b> <xliff:g id="date">%3$s</xliff:g>]]></string>
     <string name="accelerometer_title">Näytön automaattinen kierto</string>
     <string name="display_rotation_title">Asennon asetukset</string>
     <string name="display_rotation_enabled">Automaattinen kierto on käytössä</string>

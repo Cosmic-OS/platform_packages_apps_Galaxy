@@ -363,11 +363,6 @@
     <string name="network_traffic_show_units_summary">Да ли приказати мерне јединице протока у на статусној траци</string>
     <string name="protected_apps_manager_title">Заштићене апликације</string>
     <string name="protected_apps_manager_summary">Управљајте апликацијама које за покретање захтевају унос лозинке.</string>
-    <string name="contributors_cloud_fragment_title">Сарадници</string>
-    <string name="contributors_cloud_loading_message">Учитавам податке о сарадницима\u2026</string>
-    <string name="contributors_cloud_failed_message">Не могу да учитам податке о сарадницима.</string>
-    <string name="contributor_info_menu">Подаци о сарадницима</string>
-    <string name="contributions_info_menu">Општа статистика</string>
     <string name="accelerometer_title">Аутоматска ротација екрана</string>
     <string name="display_rotation_title">Подешавања ротације</string>
     <string name="display_rotation_enabled">Аутоматска ротација је омогућена.</string>

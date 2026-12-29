@@ -332,11 +332,6 @@
     <string name="network_traffic_show_units_on">Aan</string>
     <string name="protected_apps_manager_title">Beskermde programme</string>
     <string name="protected_apps_manager_summary">Bestuur watter toepassings is verberg agter \'n veilige slot</string>
-    <string name="contributors_cloud_fragment_title">Bydraers</string>
-    <string name="contributors_cloud_loading_message">Laai bydraersdata\u2026</string>
-    <string name="contributors_cloud_failed_message">Kan nie bydraersdata laai nie</string>
-    <string name="contributor_info_menu">Bydraersinligting</string>
-    <string name="contributions_info_menu">Inligting oor bydraë</string>
     <string name="accelerometer_title">Outo-roteer skerm</string>
     <string name="display_rotation_title">Rotasie instellings</string>
     <string name="display_rotation_enabled">Outo-rotasie is geaktiveer</string>

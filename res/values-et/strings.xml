@@ -380,17 +380,6 @@
     <string name="network_traffic_disabled_clock">Võrguliikluse jälgija keelatud kella asukoha tõttu</string>
     <string name="protected_apps_manager_title">Kaitstud rakendused</string>
     <string name="protected_apps_manager_summary">Määra, millised rakendused on peidetud turvalise luku taha</string>
-    <string name="contributors_cloud_fragment_title">Toetajad</string>
-    <string name="contributors_cloud_loading_message">Laadin toetajate infot\u2026</string>
-    <string name="contributors_cloud_failed_message">Toetajate andmete laadimine ebaõnnestus</string>
-    <string name="contributor_info_menu">Toetajate info</string>
-    <string name="contributor_info_msg"><![CDATA[<b>Nimi:</b> <xliff:g id="name">%1$s</xliff:g><br/><br/>
-                 <b>Hüüdnimi:</b> <xliff:g id="nick">%2$s</xliff:g><br/><br/>
-                 <b>Commitid:</b> <xliff:g id="commits">%3$s</xliff:g>]]></string>
-    <string name="contributions_info_menu">Toetuste info</string>
-    <string name="contributions_info_msg"><![CDATA[<b>Panustajaid kokku:</b> <xliff:g id="total_contributors">%1$s</xliff:g><br/><br/>
-                 <b>Commite kokku:</b> <xliff:g id="total_commits">%2$s</xliff:g><br/><br/>
-                 <b>Viimane uuendus:</b> <xliff:g id="date">%3$s</xliff:g>]]></string>
     <string name="accelerometer_title">Pööra ekraani automaatselt</string>
     <string name="display_rotation_title">Pööramise seaded</string>
     <string name="display_rotation_enabled">Automaatne pööramine lubatud</string>

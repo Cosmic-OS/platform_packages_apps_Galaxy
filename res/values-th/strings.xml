@@ -375,11 +375,6 @@
     <string name="network_traffic_disabled_clock">การรับส่งข้อมูลเครือข่ายถูกปิดใช้งานเนื่องจากตำแหน่งของนาฬิกา</string>
     <string name="protected_apps_manager_title">แอปที่ได้รับการปกป้อง</string>
     <string name="protected_apps_manager_summary">จัดการว่าแอปใดที่จะซ่อนไว้ในใหมดปลอดภัย</string>
-    <string name="contributors_cloud_fragment_title">ผู้ร่วมพัฒนา</string>
-    <string name="contributors_cloud_loading_message">กำลังโหลดข้อมูลผู้ร่วมพัฒนา\u2026</string>
-    <string name="contributors_cloud_failed_message">ไม่สามารถโหลดข้อมูลผู้ร่วมพัฒนา</string>
-    <string name="contributor_info_menu">ข้อมูลผู้ร่วมพัฒนา</string>
-    <string name="contributions_info_menu">ข้อมูลผู้ร่วมพัฒนา</string>
     <string name="accelerometer_title">หมุน​หน้า​จอ​อัตโนมัติ</string>
     <string name="display_rotation_title">การตั้งค่าการหมุน</string>
     <string name="display_rotation_enabled">การหมุนอัตโนมัติ เปิดอยู่</string>

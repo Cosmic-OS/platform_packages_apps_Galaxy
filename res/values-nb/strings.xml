@@ -332,11 +332,6 @@
     <string name="network_traffic_show_units_on">På</string>
     <string name="protected_apps_manager_title">Beskyttede apper</string>
     <string name="protected_apps_manager_summary">Administrer hvilke apper som er skjult bak en sikkerhetslås</string>
-    <string name="contributors_cloud_fragment_title">Bidragsytere</string>
-    <string name="contributors_cloud_loading_message">Laster inn data over bidragsytere\u2026</string>
-    <string name="contributors_cloud_failed_message">Kunne ikke laste inn data over bidragsytere</string>
-    <string name="contributor_info_menu">Bidragsytersinformasjon</string>
-    <string name="contributions_info_menu">Bidragsinfo</string>
     <string name="accelerometer_title">Auto-rotasjon skjerm</string>
     <string name="display_rotation_title">Rotasjonsinnstillinger</string>
     <string name="display_rotation_enabled">Auto-rotasjon er aktivert</string>

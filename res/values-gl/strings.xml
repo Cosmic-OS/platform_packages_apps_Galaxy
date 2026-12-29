@@ -387,17 +387,6 @@
     <string name="network_traffic_disabled_clock">Tráfico de rede desactivado devido á posición do reloxo</string>
     <string name="protected_apps_manager_title">Aplicacións protexidas</string>
     <string name="protected_apps_manager_summary">Xestiona que aplicacións están protexidas por un bloqueo de seguridade</string>
-    <string name="contributors_cloud_fragment_title">Colaboradores</string>
-    <string name="contributors_cloud_loading_message">Cargando datos dos colaboradores\u2026</string>
-    <string name="contributors_cloud_failed_message">Non se poden cargar os datos dos colaboradores</string>
-    <string name="contributor_info_menu">Información do colaborador</string>
-    <string name="contributor_info_msg"><![CDATA[<b>Nome:</b> <xliff:g id="name">%1$s</xliff:g><br/><br/>
-                 <b>Alcume:</b> <xliff:g id="nick">%2$s</xliff:g><br/><br/>
-                 <b>Contribucións:</b> <xliff:g id="commits">%3$s</xliff:g>]]></string>
-    <string name="contributions_info_menu">Información das contribucións</string>
-    <string name="contributions_info_msg"><![CDATA[<b>Colaboradores totais:</b> <xliff:g id="total_contributors">%1$s</xliff:g><br/><br/>
-                 <b>Total de contribucións:</b> <xliff:g id="total_commits">%2$s</xliff:g><br/><br/>
-                 <b>Última actualización:</b> <xliff:g id="date">%3$s</xliff:g>]]></string>
     <string name="accelerometer_title">Pantalla de rotación automática</string>
     <string name="display_rotation_title">Axustes de rotación</string>
     <string name="display_rotation_enabled">Rotación automática activada</string>

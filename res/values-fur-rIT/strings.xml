@@ -412,17 +412,6 @@
     <string name="network_traffic_disabled_clock">Indicadôr trafic di rêt disativât par vie de posizion dal orloi</string>
     <string name="protected_apps_manager_title">Aplicazions protetis</string>
     <string name="protected_apps_manager_summary">Gjestìs lis aplicazions di platâ daûr di un bloc di sigurece</string>
-    <string name="contributors_cloud_fragment_title">Colaboradôrs</string>
-    <string name="contributors_cloud_loading_message">Daûr a cjariâ i dâts dai colaboradôrs\u2026</string>
-    <string name="contributors_cloud_failed_message">Impussibil cjariâ i dâts dai colaboradôrs</string>
-    <string name="contributor_info_menu">Informazions colaboradôr</string>
-    <string name="contributor_info_msg"><![CDATA[<b>Non:</b> <xliff:g id="name">%1$s</xliff:g><br/><br/>
-                 <b>Sorenon:</b> <xliff:g id="nick">%2$s</xliff:g><br/><br/>
-                 <b>Contribûts:</b> <xliff:g id="commits">%3$s</xliff:g>]]></string>
-    <string name="contributions_info_menu">Informazions contribûts</string>
-    <string name="contributions_info_msg"><![CDATA[<b>Totâl colaboradôrs:</b> <xliff:g id="total_contributors">%1$s</xliff:g><br/><br/>
-                 <b>Totâl contribûts:</b> <xliff:g id="total_commits">%2$s</xliff:g><br/><br/>
-                 <b>Ultin inzornament:</b> <xliff:g id="date">%3$s</xliff:g>]]></string>
     <string name="accelerometer_title">Rotazion automatiche schermi</string>
     <string name="display_rotation_title">Impostazions de rotazion</string>
     <string name="display_rotation_enabled">La rotazion automatiche e je ative</string>

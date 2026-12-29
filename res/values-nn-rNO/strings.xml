@@ -423,17 +423,6 @@
     <string name="network_traffic_disabled_clock">Nettverkstrafikk er slått av grunna klokkeplasseringa</string>
     <string name="protected_apps_manager_title">Verna appar</string>
     <string name="protected_apps_manager_summary">Vel kva appar som skal gøymast bak ein trygg lås</string>
-    <string name="contributors_cloud_fragment_title">Bidragsytarar</string>
-    <string name="contributors_cloud_loading_message">Lastar inn bidragsytarar\u2026</string>
-    <string name="contributors_cloud_failed_message">Klarte ikkje å lasta inn bidragsytarar</string>
-    <string name="contributor_info_menu">Informasjon om bidragsytar</string>
-    <string name="contributor_info_msg"><![CDATA[<b>Namn:</b> <xliff:g id="name">%1$s</xliff:g><br/><br/>
-                 <b>Kallenamn:</b> <xliff:g id="nick">%2$s</xliff:g><br/><br/>
-                 <b>Bidrag:</b> <xliff:g id="commits">%3$s</xliff:g>]]></string>
-    <string name="contributions_info_menu">Informasjon om bidrag</string>
-    <string name="contributions_info_msg"><![CDATA[<b>Bidragsytarar totalt:</b> <xliff:g id="total_contributors">%1$s</xliff:g><br/><br/>
-                 <b>Bidrag totalt:</b> <xliff:g id="total_commits">%2$s</xliff:g><br/><br/>
-                 <b>Siste oppdatering:</b> <xliff:g id="date">%3$s</xliff:g>]]></string>
     <string name="accelerometer_title">Roter skjermen automatisk</string>
     <string name="display_rotation_title">Innstillingar for rotering</string>
     <string name="display_rotation_enabled">Automatisk rotering er på</string>

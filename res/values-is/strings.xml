@@ -400,11 +400,6 @@
     <string name="network_traffic_disabled_clock">Netumferð hefur verið gerð óvirk vegna stöðu klukkunnar</string>
     <string name="protected_apps_manager_title">Vernduð forrit</string>
     <string name="protected_apps_manager_summary">Sýsla með hvaða forrit séu falin á bak við læsingu</string>
-    <string name="contributors_cloud_fragment_title">Þátttakendur</string>
-    <string name="contributors_cloud_loading_message">Hleð inn upplýsingum um framlög\u2026</string>
-    <string name="contributors_cloud_failed_message">Gat ekki hlaðið inn upplýsingum um framlög</string>
-    <string name="contributor_info_menu">Upplýsingar um þátttakanda</string>
-    <string name="contributions_info_menu">Upplýsingar um framlög</string>
     <string name="accelerometer_title">Snúa skjánum sjálfvirkt</string>
     <string name="display_rotation_title">Stillingar á snúningi</string>
     <string name="display_rotation_enabled">Sjálfvirkur snúningur er virkur</string>

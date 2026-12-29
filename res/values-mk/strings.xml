@@ -332,11 +332,6 @@
     <string name="network_traffic_show_units_on">Уклучено</string>
     <string name="protected_apps_manager_title">Заштитени апликации</string>
     <string name="protected_apps_manager_summary">Управувајте со апликации кои се скриени зад безбедно заклучување</string>
-    <string name="contributors_cloud_fragment_title">Соработници</string>
-    <string name="contributors_cloud_loading_message">Вчитување на податоците за соработниците\u2026</string>
-    <string name="contributors_cloud_failed_message">Не може да се вчитаат податоците за соработниците</string>
-    <string name="contributor_info_menu">Информации за соработникот</string>
-    <string name="contributions_info_menu">Информации за придонеси</string>
     <string name="accelerometer_title">Автоматско ротирање на екранот</string>
     <string name="display_rotation_title">Поставувања за ротација</string>
     <string name="display_rotation_enabled">Автоматската ротација е овозможена</string>

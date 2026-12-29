@@ -444,17 +444,6 @@
     <string name="network_traffic_disabled_clock">Díchumasaíodh trácht líonra mar gheall ar shuíomh an chloig</string>
     <string name="protected_apps_manager_title">Aipeanna cosanta</string>
     <string name="protected_apps_manager_summary">Bainistigh cé na haipeanna atá i bhfolach taobh thiar de ghlais shlán</string>
-    <string name="contributors_cloud_fragment_title">Rannpháirtithe</string>
-    <string name="contributors_cloud_loading_message">Sonraí ranníocóirí á lódáil\u2026</string>
-    <string name="contributors_cloud_failed_message">Ní féidir sonraí na rannpháirtithe a lódáil</string>
-    <string name="contributor_info_menu">Eolas ranníocóra</string>
-    <string name="contributor_info_msg"><![CDATA[<b>Ainm:</b> <xliff:g id="name">%1$s</xliff:g><br/><br/>
-                 <b>Leasainm:</b> <xliff:g id="nick">%2$s</xliff:g><br/><br/>
-                 <b>Tiomáintí:</b> <xliff:g id="commits">%3$s</xliff:g>]]></string>
-    <string name="contributions_info_menu">Faisnéis faoi ranníocaíochtaí</string>
-    <string name="contributions_info_msg"><![CDATA[<b>Iomlán ranníocóirí:</b> <xliff:g id="total_contributors">%1$s</xliff:g><br/><br/>
-                 <b>Tiomnaíonn tiomáintí:</b> <xliff:g id="total_commits">%2$s</xliff:g><br/><br/>
-                 <b>Nuashonrú is déanaí:</b> <xliff:g id="date">%3$s</xliff:g>]]></string>
     <string name="accelerometer_title">Uath-rothlú scáileán</string>
     <string name="display_rotation_title">Socruithe rothlaithe</string>
     <string name="display_rotation_enabled">Tá uath-uainíocht cumasaithe</string>

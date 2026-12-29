@@ -413,17 +413,6 @@
     <string name="network_traffic_disabled_clock">Мрежовия трафик е изключен поради позицията на часовника</string>
     <string name="protected_apps_manager_title">Защитени приложения</string>
     <string name="protected_apps_manager_summary">Изберете кои приложения да се зареждат след въвеждане на парола</string>
-    <string name="contributors_cloud_fragment_title">Разработчици</string>
-    <string name="contributors_cloud_loading_message">Зареждане на данните за разработчици\u2026</string>
-    <string name="contributors_cloud_failed_message">Неуспех при изтеглянето на информация за разработчиците</string>
-    <string name="contributor_info_menu">Потребителска информация</string>
-    <string name="contributor_info_msg"><![CDATA[<b>Име:</b> <xliff:g id="name">%1$s</xliff:g><br/><br/>
-                 <b>Псевдоним:</b> <xliff:g id="nick">%2$s</xliff:g><br/><br/>
-                 <b>Промени:</b> <xliff:g id="commits">%3$s</xliff:g>]]></string>
-    <string name="contributions_info_menu">Обща информация</string>
-    <string name="contributions_info_msg"><![CDATA[<b>Брой сътрудници:</b> <xliff:g id="total_contributors">%1$s</xliff:g><br/><br/>
-                 <b>Общо промени:</b> <xliff:g id="total_commits">%2$s</xliff:g><br/><br/>
-                 <b>Последна актуализация:</b> <xliff:g id="date">%3$s</xliff:g>]]></string>
     <string name="accelerometer_title">Автоматично завъртане на екрана</string>
     <string name="display_rotation_title">Настройки на завъртане</string>
     <string name="display_rotation_enabled">Автоматичното завъртене е активирано</string>

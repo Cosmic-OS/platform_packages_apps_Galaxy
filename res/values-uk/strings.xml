@@ -361,11 +361,6 @@
     <string name="network_traffic_show_units_on">Увімк</string>
     <string name="protected_apps_manager_title">Захищені додатки</string>
     <string name="protected_apps_manager_summary">Оберіть, для запуску яких застосунків потрібно вводити пароль</string>
-    <string name="contributors_cloud_fragment_title">Учасники проекту</string>
-    <string name="contributors_cloud_loading_message">Завантаження даних учасників\u2026</string>
-    <string name="contributors_cloud_failed_message">Не вдалося завантажити дані учасників</string>
-    <string name="contributor_info_menu">Інформація учасника</string>
-    <string name="contributions_info_menu">Загальна статистика</string>
     <string name="accelerometer_title">Автоповорот екрану</string>
     <string name="display_rotation_title">Параметри обертання</string>
     <string name="display_rotation_enabled">Автоповорот увімкнуто</string>

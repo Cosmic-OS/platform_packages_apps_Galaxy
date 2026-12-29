@@ -380,15 +380,6 @@
     <string name="network_traffic_disabled_clock">حركة مرور الشبكة معطلة بسبب موضع الساعة</string>
     <string name="protected_apps_manager_title">التطبيقات المحمية</string>
     <string name="protected_apps_manager_summary">إدارة التطبيقات التي تكون مخفية خلف التأمين الآمن</string>
-    <string name="contributors_cloud_fragment_title">المُساهمون</string>
-    <string name="contributors_cloud_loading_message">يتم تحميل بيانات المُساهمين</string>
-    <string name="contributors_cloud_failed_message">تعذّر تحميل بيانات المُساهمين</string>
-    <string name="contributor_info_menu">معلومات المُساهم</string>
-    <string name="contributor_info_msg"><![CDATA[<b>الاسم:</b><xliff:g id="name">%1$s</xliff:g><br/><br/>                 <b>اللقب:</b><xliff:g id="nick">%2$s</xliff:g><br/><br/>                 <b>الالتزامات:</b><xliff:g id="commits">%3$s</xliff:g>]]></string>
-    <string name="contributions_info_menu">معلومات المساهمين</string>
-    <string name="contributions_info_msg"><![CDATA[<b>إجمالي المساهمين:</b> <xliff:g id="total_contributors">%1$s</xliff:g><br/><br/>
-                 إجمالي الالتزامات:</b> <xliff:g id="total_commits">%2$s</xliff:g><br/><br/>
-                 <b>آخر تحديث:</b> <xliff:g id="date">%3$s</xliff:g>]]></string>
     <string name="accelerometer_title">التدوير التلقائي للشاشة</string>
     <string name="display_rotation_title">إعدادات التدوير</string>
     <string name="display_rotation_enabled">التدوير التلقائي مُفعل</string>

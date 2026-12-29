@@ -386,17 +386,6 @@
     <string name="network_traffic_disabled_clock">Chaidh trafaig an lìonraidh a chur à comas ri linn ionad a’ chleoc</string>
     <string name="protected_apps_manager_title">Aplacaidean dìonta</string>
     <string name="protected_apps_manager_summary">Stiùir dè na h-aplacaidean a thèid fhalach air cùlaibh glaise tèarainte</string>
-    <string name="contributors_cloud_fragment_title">Luchd-cuideachaidh</string>
-    <string name="contributors_cloud_loading_message">A’ luchdadh dàta an luchd-cuideachaidh\u2026</string>
-    <string name="contributors_cloud_failed_message">Cha b’ urrainn dhuinn dàta an luchd-cuideachaidh a luchdadh</string>
-    <string name="contributor_info_menu">Fiosrachadh an neach-cuideachaidh</string>
-    <string name="contributor_info_msg"><![CDATA[        <b>Ainm:</b> <xliff:g id="name">%1$s</xliff:g><br/><br/>
-                 <b>Far-ainm:</b> <xliff:g id="nick">%2$s</xliff:g><br/><br/>
-                 <b>Commits:</b> <xliff:g id="commits">%3$s</xliff:g>]]></string>
-    <string name="contributions_info_menu">Fiosrachadh nan tabhartasan</string>
-    <string name="contributions_info_msg"><![CDATA[<b>Com-pàirtichean iomlan:</b> <xliff:g id="total_contributors">%1$s</xliff:g><br/><br/>
-                 <b>Commits iomlan:</b> <xliff:g id="total_commits">%2$s</xliff:g><br/><br/>
-                 <b>An t-ùrachadh mu dheireadh:</b> <xliff:g id="date">%3$s</xliff:g>]]></string>
     <string name="accelerometer_title">Cuairtich an sgrìn gu fèin-obrachail</string>
     <string name="display_rotation_title">Roghainnean a’ chuairteachaidh</string>
     <string name="display_rotation_enabled">Tha an cuairteachadh fèin-obrachail an comas</string>

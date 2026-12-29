@@ -200,13 +200,6 @@
     <string name="network_traffic_show_units_compact">Compautu</string>
     <string name="network_traffic_disabled_clock">El supervisor del tránsitu de rede ta desactiváu pola mor de la posición del reló</string>
     <string name="protected_apps_manager_title">Aplicaciones protexíes</string>
-    <string name="contributors_cloud_fragment_title">Collaboradores</string>
-    <string name="contributor_info_msg"><![CDATA[<b>Nome:</b> <xliff:g id="name">%1$s</xliff:g><br/><br/>
-                 <b>Nomatu:</b> <xliff:g id="nick">%2$s</xliff:g><br/><br/>
-                 <b>Unvios:</b> <xliff:g id="commits">%3$s</xliff:g>]]></string>
-    <string name="contributions_info_msg"><![CDATA[<b>Collaboradores totales:</b> <xliff:g id="total_contributors">%1$s</xliff:g><br/><br/>
-                 <b>Unvios totales:</b> <xliff:g id="total_commits">%2$s</xliff:g><br/><br/>
-                 <b>Últimu anovamientu:</b> <xliff:g id="date">%3$s</xliff:g>]]></string>
     <string name="display_rotation_unit">graos</string>
     <string name="display_rotation_0_title">0 graos</string>
     <string name="display_rotation_90_title">90 graos</string>

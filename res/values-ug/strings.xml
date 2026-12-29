@@ -444,17 +444,6 @@
     <string name="network_traffic_disabled_clock">سائەت ئورنىنى ئويلىشىپ تور ئېقىمى چەكلەندى</string>
     <string name="protected_apps_manager_title">قوغدالغان ئەپ</string>
     <string name="protected_apps_manager_summary">بىخەتەرلىك قۇلۇپىنىڭ كەينىدە قايسى ئەپلەرنىڭ يوشۇرۇلغانلىقىنى باشقۇرىدۇ</string>
-    <string name="contributors_cloud_fragment_title">تۆھپىكارلار</string>
-    <string name="contributors_cloud_loading_message">تۆھپىكارلار سانلىق مەلۇماتىنى يۈكلەۋاتىدۇ\u2026</string>
-    <string name="contributors_cloud_failed_message">تۆھپىكارلار سانلىق مەلۇماتىنى يۈكلىيەلمىدى</string>
-    <string name="contributor_info_menu">تۆھپىكار ئۇچۇرى</string>
-    <string name="contributor_info_msg"><![CDATA[<b>ئىسمى:</b> <xliff:g id="name">%1$s</xliff:g><br/><br/>
-                 <b>تەخەللۇس:</b> <xliff:g id="nick">%2$s</xliff:g><br/><br/>
-                 <b>تاپشۇرۇش:</b> <xliff:g id="commits">%3$s</xliff:g>]]></string>
-    <string name="contributions_info_menu">تۆھپە ئۇچۇرى</string>
-    <string name="contributions_info_msg"><![CDATA[<b>جەمئىي تۆھپىكار سانى:</b> <xliff:g id="total_contributors">%1$s</xliff:g><br/><br/>
-                 <b>جەمئىي تاپشۇرغىنى:</b> <xliff:g id="total_commits">%2$s</xliff:g><br/><br/>
-                 <b>ئاخىرقى يېڭىلاش:</b> <xliff:g id="date">%3$s</xliff:g>]]></string>
     <string name="accelerometer_title">ئېكراننى ئۆزلۈكىدىن ئايلاندۇر</string>
     <string name="display_rotation_title">ئايلاندۇرۇش تەڭشىكى</string>
     <string name="display_rotation_enabled">ئۆزلۈكىدىن ئايلاندۇرۇش قوزغىتىلغان</string>

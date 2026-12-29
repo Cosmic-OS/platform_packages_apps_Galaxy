@@ -364,11 +364,6 @@
     <string name="network_traffic_disabled_clock">Sare-trafikoaren ikonoa desgaituta erlojuaren posizioa dela eta</string>
     <string name="protected_apps_manager_title">Babesturiko aplikazioak</string>
     <string name="protected_apps_manager_summary">Kudeatu blokeo ziurrarekin ezkutatuko diren aplikazioak</string>
-    <string name="contributors_cloud_fragment_title">Parte-hartzaileak</string>
-    <string name="contributors_cloud_loading_message">Parte-hartzaileen datuak kargatzen\u2026</string>
-    <string name="contributors_cloud_failed_message">Ezin izan dira parte-hartzaileen datuak kargatu</string>
-    <string name="contributor_info_menu">Parte-hartzailearen informazioa</string>
-    <string name="contributions_info_menu">Parte-hartzeen informazioa</string>
     <string name="accelerometer_title">Auto-biratu pantaila</string>
     <string name="display_rotation_title">Biratzearen ezarpenak</string>
     <string name="display_rotation_enabled">Biratze automatikoa gaituta dago</string>
