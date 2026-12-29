@@ -7,6 +7,12 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
     <string name="galaxy_title" translatable="false">Galaxy</string>
+    <string name="galaxy_summary">Customize Cosmic-OS</string>
+    <string name="galaxy_look_title">Status bar and screen</string>
+    <string name="galaxy_controls_title">Buttons and gestures</string>
+    <string name="galaxy_sound_title">Sounds and lights</string>
+    <string name="galaxy_power_title">Charging and accessories</string>
+    <string name="galaxy_privacy_title">Privacy and profiles</string>
 
     <!-- Generic stuff used everywhere -->
     <string name="loading">Loading\u2026</string>

@@ -18,6 +18,12 @@
 <parts-catalog xmlns:android="http://schemas.android.com/apk/res/android"
                xmlns:lineage="http://schemas.android.com/apk/res-auto">
 
+    <part android:key="galaxy"
+          android:title="@string/galaxy_title"
+          android:summary="@string/galaxy_summary"
+          android:fragment="com.cosmic.galaxy.GalaxySettings"
+          lineage:xmlRes="@xml/galaxy_settings" />
+
     <part android:key="accessories"
         android:title="@string/accessories_title"
         android:fragment="com.cosmic.galaxy.accessories.AccessoriesSettings"

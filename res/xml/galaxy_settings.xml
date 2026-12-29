@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:lineage="http://schemas.android.com/apk/res-auto"
+    android:key="galaxy"
+    android:title="@string/galaxy_title">
+
+    <PreferenceCategory
+        android:key="galaxy_look"
+        android:title="@string/galaxy_look_title">
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="status_bar_settings" />
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="livedisplay"
+            lineage:requiresAction="com.cosmic.galaxy.LIVEDISPLAY_SETTINGS" />
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="rotation"
+            lineage:requiresConfig="@*lineageos.platform:bool/config_enableAdvancedRotationSettings"
+            lineage:requiresFeature="android.hardware.sensor.accelerometer" />
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="long_screen_settings"
+            lineage:requiresConfig="@*lineageos.platform:bool/config_haveHigherAspectRatioScreen" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="galaxy_controls"
+        android:title="@string/galaxy_controls_title">
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="button_settings" />
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="power_menu" />
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="touchscreen_gesture_settings"
+            lineage:requiresFeature="lineagehardware:FEATURE_TOUCHSCREEN_GESTURES" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="galaxy_sound"
+        android:title="@string/galaxy_sound_title">
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="charging_sounds_settings" />
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="notification_lights"
+            lineage:requiresConfig="@*android:bool/config_intrusiveNotificationLed" />
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="battery_lights"
+            lineage:requiresConfig="@*lineageos.platform:integer/config_deviceLightCapabilities"
+            lineage:requiresConfigMask="64" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="galaxy_power"
+        android:title="@string/galaxy_power_title">
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="charging_control"
+            lineage:requiresService="lineagehealth" />
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="accessories"
+            lineage:requiresService="lineageaccessories" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="galaxy_privacy"
+        android:title="@string/galaxy_privacy_title">
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="trust_interface" />
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="profiles_settings" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

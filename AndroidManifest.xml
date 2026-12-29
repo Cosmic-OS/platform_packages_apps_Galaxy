@@ -54,6 +54,44 @@
                 android:value="com.cosmic.galaxy.PartsUpdater" />
         </activity>
 
+        <!-- Galaxy home page (Settings home screen) -->
+        <activity-alias
+            android:name=".GalaxySettings"
+            android:exported="true"
+            android:label="@string/galaxy_title"
+            android:targetActivity="PartsActivity">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+                <action android:name="com.cosmic.galaxy.GALAXY_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.homepage" />
+            <meta-data
+                android:name="com.android.settings.group_key"
+                android:value="top_level_personalize_category" />
+            <meta-data
+                android:name="com.android.settings.icon"
+                android:resource="@drawable/ic_galaxy" />
+            <meta-data
+                android:name="com.android.settings.icon_color_scheme"
+                android:value="purple" />
+            <meta-data
+                android:name="com.android.settings.icon_tintable"
+                android:value="true" />
+            <meta-data
+                android:name="com.android.settings.order"
+                android:value="-70" />
+            <meta-data
+                android:name="com.android.settings.profile"
+                android:value="primary_profile_only" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/galaxy_summary" />
+        </activity-alias>
+
         <receiver
             android:name=".BootReceiver"
             android:enabled="true"
