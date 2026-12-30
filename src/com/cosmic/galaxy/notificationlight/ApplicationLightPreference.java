@@ -9,8 +9,6 @@ package com.cosmic.galaxy.notificationlight;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.OvalShape;
 import android.os.Bundle;
 import android.util.AttributeSet;
 import android.view.View;
@@ -22,6 +20,8 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.preference.PreferenceViewHolder;
 
 import org.lineageos.internal.notification.LightsCapabilities;
+import app.cosmic.hue.BallDrawable;
+
 import com.cosmic.galaxy.R;
 import com.cosmic.galaxy.notificationlight.LightSettingsDialog.OnOffType;
 import com.cosmic.galaxy.widget.CustomDialogPreference;
@@ -146,11 +146,8 @@ public class ApplicationLightPreference extends CustomDialogPreference<LightSett
 
         if (mLightColorView != null) {
             mLightColorView.setEnabled(true);
-            // adjust if necessary to prevent material whiteout
-            final int imageColor = ((mColorValue & 0xF0F0F0) == 0xF0F0F0) ?
-                    (mColorValue - 0x101010) : mColorValue;
-            mLightColorView.setImageDrawable(createOvalShape(size,
-                    0xFF000000 + imageColor));
+            mLightColorView.setImageDrawable(new BallDrawable(0xFF000000 | mColorValue,
+                    getContext().getResources().getDisplayMetrics().density, size));
         }
         if (mOnValueView != null) {
             mOnValueView.setText(mapLengthValue(mOnValue));
@@ -185,6 +182,7 @@ public class ApplicationLightPreference extends CustomDialogPreference<LightSett
             mColorValue = mDialog.getColor() & 0x00FFFFFF; // strip alpha, led does not support it
             mOnValue = mDialog.getPulseSpeedOn();
             mOffValue = mDialog.getPulseSpeedOff();
+            mDialog.rememberColor();
             updatePreferenceViews();
             callChangeListener(null);
         }
@@ -195,7 +193,6 @@ public class ApplicationLightPreference extends CustomDialogPreference<LightSett
     public Dialog onCreateDialog(Bundle savedInstanceState) {
         mDialog = new LightSettingsDialog(getContext(), 0xFF000000 | mColorValue,
                 mOnValue, mOffValue, mOnOffType, mLedBrightness);
-        mDialog.setAlphaSliderVisible(false);
 
         // Initialize the buttons with null handlers, as they will get remapped by
         // CustomPreferenceDialogFragment
@@ -264,14 +261,6 @@ public class ApplicationLightPreference extends CustomDialogPreference<LightSett
     /**
      * Utility methods
      */
-    private static ShapeDrawable createOvalShape(int size, int color) {
-        ShapeDrawable shape = new ShapeDrawable(new OvalShape());
-        shape.setIntrinsicHeight(size);
-        shape.setIntrinsicWidth(size);
-        shape.getPaint().setColor(color);
-        return shape;
-    }
-
     private String mapLengthValue(Integer time) {
         if (mOnOffType == OnOffType.TOGGLE) {
             return getContext().getResources().getString(R.string.pulse_length_always_on);

@@ -11,30 +11,24 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.Context;
-import android.graphics.Color;
 import android.graphics.PixelFormat;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
-import android.text.Editable;
-import android.text.InputFilter;
-import android.text.TextWatcher;
 import android.util.Pair;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.View.OnFocusChangeListener;
 import android.view.ViewGroup;
-import android.view.inputmethod.InputMethodManager;
 import android.widget.AdapterView;
 import android.widget.BaseAdapter;
-import android.widget.EditText;
-import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.SpinnerAdapter;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
+
+import app.cosmic.hue.ColourPicker;
 
 import org.lineageos.internal.notification.LedValues;
 import org.lineageos.internal.notification.LightsCapabilities;
@@ -42,19 +36,15 @@ import org.lineageos.internal.notification.LineageNotification;
 import com.cosmic.galaxy.R;
 
 import java.util.ArrayList;
-import java.util.Locale;
 
-public class LightSettingsDialog extends AlertDialog implements
-        ColorPickerView.OnColorChangedListener, TextWatcher, OnFocusChangeListener {
+public class LightSettingsDialog extends AlertDialog {
 
     private final static String STATE_KEY_COLOR = "LightSettingsDialog:color";
     // Minimum delay between LED notification updates
     private final static long LED_UPDATE_DELAY_MS = 250;
 
-    private ColorPickerView mColorPicker;
+    private ColourPicker mColorPicker;
 
-    private EditText mHexColorInput;
-    private ColorPanelView mNewColor;
     private PulseSpeedAdapter mPulseSpeedAdapterOn;
     private PulseSpeedAdapter mPulseSpeedAdapterOff;
     private Spinner mPulseSpeedOn;
@@ -119,14 +109,10 @@ public class LightSettingsDialog extends AlertDialog implements
         View layout = mInflater.inflate(R.layout.dialog_light_settings, null);
 
         mColorPicker = layout.findViewById(R.id.color_picker_view);
-        mHexColorInput = layout.findViewById(R.id.hex_color_input);
-        mNewColor = layout.findViewById(R.id.color_panel);
         mPulseSpeedOn = layout.findViewById(R.id.on_spinner);
         mPulseSpeedOff = layout.findViewById(R.id.off_spinner);
-        mColorPicker.setOnColorChangedListener(this);
-        mColorPicker.setColor(color, true);
-
-        mHexColorInput.setOnFocusChangeListener(this);
+        mColorPicker.setColour(color);
+        mColorPicker.setOnPick(picked -> updateLed());
 
         if (onOffType == OnOffType.TOGGLE) {
             View speedSettingsGroup = layout.findViewById(R.id.speed_title_view);
@@ -175,8 +161,6 @@ public class LightSettingsDialog extends AlertDialog implements
         if (!LightsCapabilities.supports(
                 mContext, LightsCapabilities.LIGHTS_RGB_NOTIFICATION_LED)) {
             mColorPicker.setVisibility(View.GONE);
-            LinearLayout colorPanel = layout.findViewById(R.id.color_panel_view);
-            colorPanel.setVisibility(View.GONE);
             View lightsDialogDivider = layout.findViewById(R.id.lights_dialog_divider);
             lightsDialogDivider.setVisibility(View.GONE);
         }
@@ -213,7 +197,7 @@ public class LightSettingsDialog extends AlertDialog implements
     @Override
     public void onRestoreInstanceState(Bundle state) {
         super.onRestoreInstanceState(state);
-        mColorPicker.setColor(state.getInt(STATE_KEY_COLOR), true);
+        mColorPicker.setColour(state.getInt(STATE_KEY_COLOR));
     }
 
     public void onPause() {
@@ -224,30 +208,20 @@ public class LightSettingsDialog extends AlertDialog implements
         updateLed();
     }
 
-    @Override
-    public void onColorChanged(int color) {
-        final boolean hasAlpha = mColorPicker.isAlphaSliderVisible();
-        final String format = hasAlpha ? "%08x" : "%06x";
-        final int mask = hasAlpha ? 0xFFFFFFFF : 0x00FFFFFF;
-
-        mNewColor.setColor(color);
-        mHexColorInput.setText(String.format(Locale.US, format, color & mask));
-
-        updateLed();
-    }
-
-    public void setAlphaSliderVisible(boolean visible) {
-        mHexColorInput.setFilters(new InputFilter[] {
-                new InputFilter.LengthFilter(visible ? 8 : 6) } );
-        mColorPicker.setAlphaSliderVisible(visible);
+    /** Keeps the color among the last ones, for all pickers of the phone. */
+    public void rememberColor() {
+        if (mColorPicker.getVisibility() == View.VISIBLE) {
+            mColorPicker.remember();
+        }
     }
 
     public int getColor() {
-        return mColorPicker.getColor();
+        return mColorPicker.getColour();
     }
 
     public void setColor(int color) {
-        mColorPicker.setColor(color, true);
+        mColorPicker.setColour(color);
+        updateLed();
     }
 
     @SuppressWarnings("unchecked")
@@ -436,44 +410,6 @@ public class LightSettingsDialog extends AlertDialog implements
             ((TextView) view.findViewById(R.id.textViewName)).setText(entry.first);
 
             return view;
-        }
-    }
-
-    @Override
-    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-    }
-
-    @Override
-    public void onTextChanged(CharSequence s, int start, int before, int count) {
-    }
-
-    @Override
-    public void afterTextChanged(Editable s) {
-        String hexColor = mHexColorInput.getText().toString();
-        if (!hexColor.isEmpty()) {
-            try {
-                int color = Color.parseColor('#' + hexColor);
-                if (!mColorPicker.isAlphaSliderVisible()) {
-                    color |= 0xFF000000; // set opaque
-                }
-                mColorPicker.setColor(color);
-                mNewColor.setColor(color);
-                updateLed();
-            } catch (IllegalArgumentException ex) {
-                // Number format is incorrect, ignore
-            }
-        }
-    }
-
-    @Override
-    public void onFocusChange(View v, boolean hasFocus) {
-        if (!hasFocus) {
-            mHexColorInput.removeTextChangedListener(this);
-            InputMethodManager inputMethodManager =
-                    mContext.getSystemService(InputMethodManager.class);
-            inputMethodManager.hideSoftInputFromWindow(v.getWindowToken(), 0);
-        } else {
-            mHexColorInput.addTextChangedListener(this);
         }
     }
 }
