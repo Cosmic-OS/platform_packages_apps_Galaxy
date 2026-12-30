@@ -166,7 +166,7 @@ class PulseSettings : PlanetPage(R.xml.planet_pulse)
 /** What keeps the phone safe. */
 class ShieldSettings : PlanetPage(R.xml.planet_shield) {
     override fun prepare() {
-        if (!TrustInterface.getInstance(requireContext()).hasUsbRestrictor()) drop("usb")
+        if (!TrustInterface.getInstance(requireContext()).hasUsbRestrictor()) drop("shield_usb")
         else choice("usb") { LineageSettings.Global.putInt(resolver, LineageSettings.Global.TRUST_RESTRICT_USB, it.toInt()) }
     }
 

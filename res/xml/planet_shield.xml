@@ -5,15 +5,11 @@
 -->
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:lineage="http://schemas.android.com/apk/res-auto"
     android:key="shield"
     android:title="@string/planet_shield">
 
     <com.android.settingslib.widget.UntitledPreferenceCategory
-        android:key="shield_trust">
-
-        <lineageos.preference.LineagePartsPreference
-            android:key="trust_interface" />
+        android:key="shield_usb">
 
         <app.cosmic.pages.ChoicePreference
             android:key="usb"
