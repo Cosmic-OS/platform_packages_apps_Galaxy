@@ -35,6 +35,19 @@ object Planets : PageBook {
     override fun pageOf(activity: Activity, fragment: Fragment): Page? =
         Planet.entries.firstOrNull { it.page == fragment.javaClass }?.let { planet -> Page(planet.globe) { Reading("", null, it.getString(planet.line)) } }
 
+    /** What is reached from the planets, by its folder. */
+    private val homes = mapOf(
+        "livedisplay" to Planet.ATMOSPHERE, "hardware" to Planet.ORBIT, "statusbar" to Planet.HORIZON, "applications" to Planet.ATMOSPHERE, "input" to Planet.GRAVITY, "gestures" to Planet.GRAVITY,
+        "sounds" to Planet.PULSE, "notificationlight" to Planet.PULSE, "trust" to Planet.SHIELD, "profiles" to Planet.ORBIT, "health" to Planet.ORBIT, "accessories" to Planet.ORBIT,
+    )
+
+    /** What is on a planet is under that planet. */
+    override fun planetOf(activity: Activity, fragment: Fragment?): Globe? {
+        val name = (fragment ?: activity).javaClass.name
+        if (fragment is GalaxySettings || Planet.entries.any { it.page == fragment?.javaClass }) return null
+        return homes.entries.firstOrNull { ".${it.key}." in name }?.value?.globe
+    }
+
     /** The ring stands on the sky and dresses itself. */
     override fun dress(activity: Activity, fragment: Fragment?, view: android.view.View, dresser: Dresser): Boolean = fragment is GalaxySettings
 }

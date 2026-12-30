@@ -46,4 +46,18 @@
         <item name="android:textColor">@android:color/black</item>
     </style>
 
+
+    <!-- Dialogs are of glass, like those of the system -->
+    <style name="Theme.Galaxy" parent="Theme.SubSettingsBase.Expressive">
+        <item name="alertDialogTheme">@style/Theme.Galaxy.AlertDialog</item>
+        <item name="android:alertDialogTheme">@style/Theme.Galaxy.DeviceDefault.AlertDialog</item>
+    </style>
+
+    <style name="Theme.Galaxy.AlertDialog" parent="Theme.AlertDialog.SettingsLib.Expressive">
+        <item name="android:windowBackground">@*android:drawable/dialog_background_glass</item>
+    </style>
+
+    <style name="Theme.Galaxy.DeviceDefault.AlertDialog" parent="Theme.DeviceDefault.AlertDialog.SettingsLib.Expressive">
+        <item name="android:windowBackground">@*android:drawable/dialog_background_glass</item>
+    </style>
 </resources>

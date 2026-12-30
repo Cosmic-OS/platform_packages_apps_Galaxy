@@ -41,7 +41,7 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/galaxy_title"
         android:supportsRtl="true"
-        android:theme="@style/Theme.SubSettingsBase.Expressive">
+        android:theme="@style/Theme.Galaxy">
 
         <activity
             android:name=".PartsActivity"
