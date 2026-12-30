@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="planet_atmosphere">Atmosphere</string>
+    <string name="planet_atmosphere_line">Theme, glass and movement, for the whole phone</string>
+    <string name="planet_horizon">Horizon</string>
+    <string name="planet_horizon_line">The line at the top of every screen</string>
+    <string name="planet_control">Control</string>
+    <string name="planet_control_line">Everything you pull down or slide in</string>
+    <string name="planet_eclipse">Eclipse</string>
+    <string name="planet_eclipse_line">What you see before you unlock</string>
+    <string name="planet_gravity">Gravity</string>
+    <string name="planet_gravity_line">Buttons, gestures and the power menu</string>
+    <string name="planet_pulse">Pulse</string>
+    <string name="planet_pulse_line">How the phone sounds, feels and glows</string>
+    <string name="planet_shield">Shield</string>
+    <string name="planet_shield_line">Trust and privacy</string>
+    <string name="planet_orbit">Orbit</string>
+    <string name="planet_orbit_line">Things that change with place and time</string>
+    <string name="galaxy_open">Open</string>
+    <string name="planet_more">More</string>
+    <string name="atmosphere_theme">Theme</string>
+    <string name="atmosphere_worlds">World</string>
+    <string name="atmosphere_tints">Theme colour</string>
+    <string name="atmosphere_glass">Glass</string>
+    <string name="atmosphere_glass_line">From clear to frosted</string>
+    <string name="atmosphere_solid">Solid cards instead of glass</string>
+    <string name="atmosphere_solid_line">Easier to read, and lighter on the battery</string>
+    <string name="atmosphere_feel">Feel</string>
+    <string name="atmosphere_night">Night and day</string>
+    <string name="atmosphere_night_night">Night</string>
+    <string name="atmosphere_night_day">Day</string>
+    <string name="atmosphere_motion">Movement</string>
+    <string name="atmosphere_motion_full">Full</string>
+    <string name="atmosphere_motion_calm">Calm</string>
+    <string name="atmosphere_motion_still">Still</string>
+    <string name="atmosphere_letters">Big letters</string>
+    <string name="atmosphere_letters_theme">Theme</string>
+    <string name="atmosphere_letters_plain">Plain</string>
+    <string name="atmosphere_screen">Screen</string>
+    <string name="atmosphere_wallpaper">Wallpaper &amp; style</string>
+    <string name="horizon_clock">Clock</string>
+    <string name="horizon_clock_left">Left</string>
+    <string name="horizon_clock_right">Right</string>
+    <string name="horizon_battery">Battery</string>
+    <string name="horizon_battery_icon">Icon</string>
+    <string name="horizon_battery_ring">Ring</string>
+    <string name="horizon_battery_number">Number</string>
+    <string name="horizon_drops">Live drops round the camera</string>
+    <string name="horizon_drops_line">Calls, timers and music that are going on</string>
+    <string name="control_drawer">Drawer</string>
+    <string name="control_opens">A swipe down opens</string>
+    <string name="control_opens_sides">Each side</string>
+    <string name="control_opens_alerts">Alerts</string>
+    <string name="control_opens_controls">Controls</string>
+    <string name="control_planet">Planet in the header</string>
+    <string name="control_planet_line">Cards you clear fall into it</string>
+    <string name="control_volume">Volume</string>
+    <string name="control_volume_left">Left</string>
+    <string name="control_volume_right">Right</string>
+    <string name="control_sound">Sound &amp; vibration</string>
+    <string name="eclipse_always_on">Always-on display</string>
+    <string name="eclipse_always_on_line">Time and alerts while the screen is off</string>
+    <string name="eclipse_charging">Charging eclipse</string>
+    <string name="eclipse_charging_line">Shows when you plug the phone in</string>
+    <string name="eclipse_lock">Lock screen</string>
+    <string name="eclipse_lock_line">Shortcuts, clock and notifications</string>
+    <string name="gravity_power">Power</string>
+    <string name="gravity_power_sky">Power menu as a black hole</string>
+    <string name="gravity_power_sky_line">Drag what you want into it</string>
+    <string name="gravity_buttons">Buttons and gestures</string>
+    <string name="gravity_navigation">Navigation</string>
+    <string name="gravity_haptics">Haptics</string>
+    <string name="pulse_vibration">Vibration strength</string>
+    <string name="pulse_lights">Lights</string>
+    <string name="shield_usb_off">Off</string>
+    <string name="shield_usb_locked">Locked</string>
+    <string name="shield_usb_always">Always</string>
+    <string name="shield_privacy">Privacy</string>
+    <string name="shield_security">Security</string>
+    <string name="orbit_power">Charging and accessories</string>
+
+    <string-array name="atmosphere_night_names" translatable="false">
+        <item>@string/atmosphere_night_night</item>
+        <item>@string/atmosphere_night_day</item>
+    </string-array>
+    <string-array name="atmosphere_night_values" translatable="false">
+        <item>night</item>
+        <item>day</item>
+    </string-array>
+    <string-array name="atmosphere_motion_names" translatable="false">
+        <item>@string/atmosphere_motion_full</item>
+        <item>@string/atmosphere_motion_calm</item>
+        <item>@string/atmosphere_motion_still</item>
+    </string-array>
+    <string-array name="atmosphere_motion_values" translatable="false">
+        <item>FULL</item>
+        <item>CALM</item>
+        <item>STILL</item>
+    </string-array>
+    <string-array name="atmosphere_letters_names" translatable="false">
+        <item>@string/atmosphere_letters_theme</item>
+        <item>@string/atmosphere_letters_plain</item>
+    </string-array>
+    <string-array name="atmosphere_letters_values" translatable="false">
+        <item>theme</item>
+        <item>plain</item>
+    </string-array>
+    <string-array name="horizon_clock_names" translatable="false">
+        <item>@string/horizon_clock_left</item>
+        <item>@string/horizon_clock_right</item>
+    </string-array>
+    <string-array name="horizon_clock_values" translatable="false">
+        <item>2</item>
+        <item>0</item>
+    </string-array>
+    <string-array name="horizon_battery_names" translatable="false">
+        <item>@string/horizon_battery_icon</item>
+        <item>@string/horizon_battery_ring</item>
+        <item>@string/horizon_battery_number</item>
+    </string-array>
+    <string-array name="horizon_battery_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="control_opens_names" translatable="false">
+        <item>@string/control_opens_sides</item>
+        <item>@string/control_opens_alerts</item>
+        <item>@string/control_opens_controls</item>
+    </string-array>
+    <string-array name="control_opens_values" translatable="false">
+        <item>SIDES</item>
+        <item>ALERTS</item>
+        <item>CONTROLS</item>
+    </string-array>
+    <string-array name="control_volume_names" translatable="false">
+        <item>@string/control_volume_left</item>
+        <item>@string/control_volume_right</item>
+    </string-array>
+    <string-array name="control_volume_values" translatable="false">
+        <item>1</item>
+        <item>0</item>
+    </string-array>
+    <string-array name="shield_usb_names" translatable="false">
+        <item>@string/shield_usb_off</item>
+        <item>@string/shield_usb_locked</item>
+        <item>@string/shield_usb_always</item>
+    </string-array>
+    <string-array name="shield_usb_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+</resources>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:lineage="http://schemas.android.com/apk/res-auto"
+    android:key="control"
+    android:title="@string/planet_control">
+
+    <PreferenceCategory
+        android:key="control_drawer"
+        android:title="@string/control_drawer">
+
+        <app.cosmic.pages.ChoicePreference
+            android:key="opens"
+            android:title="@string/control_opens"
+            android:entries="@array/control_opens_names"
+            android:entryValues="@array/control_opens_values" />
+
+        <SwitchPreferenceCompat
+            android:persistent="false"
+            android:key="planet"
+            android:title="@string/control_planet"
+            android:summary="@string/control_planet_line" />
+
+        <lineageos.preference.LineageSecureSettingSwitchPreference
+            android:key="qs_show_auto_brightness"
+            android:title="@string/status_bar_brightness_slider_auto_title"
+            android:defaultValue="true" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="control_volume"
+        android:title="@string/control_volume">
+
+        <app.cosmic.pages.ChoicePreference
+            android:key="volume"
+            android:title="@string/volume_panel_position_title"
+            android:entries="@array/control_volume_names"
+            android:entryValues="@array/control_volume_values" />
+
+        <Preference
+            android:key="sound"
+            android:title="@string/control_sound">
+            <intent android:action="android.settings.SOUND_SETTINGS" />
+        </Preference>
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

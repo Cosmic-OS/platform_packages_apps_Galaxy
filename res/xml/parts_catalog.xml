@@ -24,6 +24,54 @@
           android:fragment="com.cosmic.galaxy.GalaxySettings"
           lineage:xmlRes="@xml/galaxy_settings" />
 
+    <part android:key="atmosphere"
+          android:title="@string/planet_atmosphere"
+          android:summary="@string/planet_atmosphere_line"
+          android:fragment="com.cosmic.galaxy.planets.AtmosphereSettings"
+          lineage:xmlRes="@xml/planet_atmosphere" />
+
+    <part android:key="horizon"
+          android:title="@string/planet_horizon"
+          android:summary="@string/planet_horizon_line"
+          android:fragment="com.cosmic.galaxy.planets.HorizonSettings"
+          lineage:xmlRes="@xml/planet_horizon" />
+
+    <part android:key="control"
+          android:title="@string/planet_control"
+          android:summary="@string/planet_control_line"
+          android:fragment="com.cosmic.galaxy.planets.ControlSettings"
+          lineage:xmlRes="@xml/planet_control" />
+
+    <part android:key="eclipse"
+          android:title="@string/planet_eclipse"
+          android:summary="@string/planet_eclipse_line"
+          android:fragment="com.cosmic.galaxy.planets.EclipseSettings"
+          lineage:xmlRes="@xml/planet_eclipse" />
+
+    <part android:key="gravity"
+          android:title="@string/planet_gravity"
+          android:summary="@string/planet_gravity_line"
+          android:fragment="com.cosmic.galaxy.planets.GravitySettings"
+          lineage:xmlRes="@xml/planet_gravity" />
+
+    <part android:key="pulse"
+          android:title="@string/planet_pulse"
+          android:summary="@string/planet_pulse_line"
+          android:fragment="com.cosmic.galaxy.planets.PulseSettings"
+          lineage:xmlRes="@xml/planet_pulse" />
+
+    <part android:key="shield"
+          android:title="@string/planet_shield"
+          android:summary="@string/planet_shield_line"
+          android:fragment="com.cosmic.galaxy.planets.ShieldSettings"
+          lineage:xmlRes="@xml/planet_shield" />
+
+    <part android:key="orbit"
+          android:title="@string/planet_orbit"
+          android:summary="@string/planet_orbit_line"
+          android:fragment="com.cosmic.galaxy.planets.OrbitSettings"
+          lineage:xmlRes="@xml/planet_orbit" />
+
     <part android:key="accessories"
         android:title="@string/accessories_title"
         android:fragment="com.cosmic.galaxy.accessories.AccessoriesSettings"

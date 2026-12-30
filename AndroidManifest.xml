@@ -20,6 +20,7 @@
     <uses-permission android:name="android.permission.DEVICE_POWER" />
     <uses-permission android:name="android.permission.CHANGE_CONFIGURATION" />
     <uses-permission android:name="android.permission.BIND_DEVICE_ADMIN" />
+    <uses-permission android:name="android.permission.MODIFY_DAY_NIGHT_MODE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.READ_SEARCH_INDEXABLES" />
     <uses-permission android:name="android.permission.VIBRATE" />
@@ -33,6 +34,7 @@
     <protected-broadcast android:name="com.cosmic.galaxy.gestures.UPDATE_SETTINGS" />
 
     <application
+        android:name=".GalaxyApplication"
         android:defaultToDeviceProtectedStorage="true"
         android:directBootAware="true"
         android:hardwareAccelerated="true"
@@ -54,42 +56,16 @@
                 android:value="com.cosmic.galaxy.PartsUpdater" />
         </activity>
 
-        <!-- Galaxy home page (Settings home screen) -->
+        <!-- Galaxy itself. The home page of Settings has a card that opens it. -->
         <activity-alias
             android:name=".GalaxySettings"
             android:exported="true"
             android:label="@string/galaxy_title"
             android:targetActivity="PartsActivity">
             <intent-filter>
-                <action android:name="com.android.settings.action.IA_SETTINGS" />
                 <action android:name="com.cosmic.galaxy.GALAXY_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-
-            <meta-data
-                android:name="com.android.settings.category"
-                android:value="com.android.settings.category.ia.homepage" />
-            <meta-data
-                android:name="com.android.settings.group_key"
-                android:value="top_level_personalize_category" />
-            <meta-data
-                android:name="com.android.settings.icon"
-                android:resource="@drawable/ic_galaxy" />
-            <meta-data
-                android:name="com.android.settings.icon_color_scheme"
-                android:value="purple" />
-            <meta-data
-                android:name="com.android.settings.icon_tintable"
-                android:value="true" />
-            <meta-data
-                android:name="com.android.settings.order"
-                android:value="-70" />
-            <meta-data
-                android:name="com.android.settings.profile"
-                android:value="primary_profile_only" />
-            <meta-data
-                android:name="com.android.settings.summary"
-                android:resource="@string/galaxy_summary" />
         </activity-alias>
 
         <receiver

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:lineage="http://schemas.android.com/apk/res-auto"
+    android:key="orbit"
+    android:title="@string/planet_orbit">
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="orbit_time">
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="profiles_settings" />
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="rotation"
+            lineage:requiresConfig="@*lineageos.platform:bool/config_enableAdvancedRotationSettings"
+            lineage:requiresFeature="android.hardware.sensor.accelerometer" />
+
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <PreferenceCategory
+        android:key="orbit_power"
+        android:title="@string/orbit_power">
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="charging_control"
+            lineage:requiresService="lineagehealth" />
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="accessories"
+            lineage:requiresService="lineageaccessories" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

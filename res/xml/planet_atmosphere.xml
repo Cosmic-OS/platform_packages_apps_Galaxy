@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:lineage="http://schemas.android.com/apk/res-auto"
+    android:key="atmosphere"
+    android:title="@string/planet_atmosphere">
+
+    <PreferenceCategory
+        android:key="atmosphere_theme"
+        android:title="@string/atmosphere_theme">
+
+        <app.cosmic.pages.WorldsPreference
+            android:key="worlds"
+            android:title="@string/atmosphere_worlds" />
+
+        <app.cosmic.pages.TintsPreference
+            android:key="tints"
+            android:title="@string/atmosphere_tints" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="glass"
+            android:title="@string/atmosphere_glass"
+            android:summary="@string/atmosphere_glass_line"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:persistent="false"
+            android:key="solid"
+            android:title="@string/atmosphere_solid"
+            android:summary="@string/atmosphere_solid_line" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="atmosphere_feel"
+        android:title="@string/atmosphere_feel">
+
+        <app.cosmic.pages.ChoicePreference
+            android:key="night"
+            android:title="@string/atmosphere_night"
+            android:entries="@array/atmosphere_night_names"
+            android:entryValues="@array/atmosphere_night_values" />
+
+        <app.cosmic.pages.ChoicePreference
+            android:key="motion"
+            android:title="@string/atmosphere_motion"
+            android:entries="@array/atmosphere_motion_names"
+            android:entryValues="@array/atmosphere_motion_values" />
+
+        <app.cosmic.pages.ChoicePreference
+            android:key="letters"
+            android:title="@string/atmosphere_letters"
+            android:entries="@array/atmosphere_letters_names"
+            android:entryValues="@array/atmosphere_letters_values" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="atmosphere_screen"
+        android:title="@string/atmosphere_screen">
+
+        <Preference
+            android:key="wallpaper"
+            android:title="@string/atmosphere_wallpaper">
+            <intent android:action="android.settings.WALLPAPER_SETTINGS" />
+        </Preference>
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="livedisplay"
+            lineage:requiresAction="com.cosmic.galaxy.LIVEDISPLAY_SETTINGS" />
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="long_screen_settings"
+            lineage:requiresConfig="@*lineageos.platform:bool/config_haveHigherAspectRatioScreen" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

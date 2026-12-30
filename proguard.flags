@@ -12,6 +12,7 @@
 -keep class com.cosmic.galaxy.input.*
 -keep class com.cosmic.galaxy.livedisplay.*
 -keep class com.cosmic.galaxy.notificationlight.*
+-keep class com.cosmic.galaxy.planets.*
 -keep class com.cosmic.galaxy.power.*
 -keep class com.cosmic.galaxy.privacyguard.*
 -keep class com.cosmic.galaxy.profiles.*

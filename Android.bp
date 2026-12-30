@@ -33,6 +33,7 @@ android_app {
         "androidx.dynamicanimation_dynamicanimation",
         "androidx.palette_palette",
         "androidx.recyclerview_recyclerview",
+        "//frameworks/libs/systemui:cosmicpageslib",
         "jsr305",
         "org.lineageos.platform.internal",
         "SettingsLibPreference",

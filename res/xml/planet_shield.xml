@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:lineage="http://schemas.android.com/apk/res-auto"
+    android:key="shield"
+    android:title="@string/planet_shield">
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="shield_trust">
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="trust_interface" />
+
+        <app.cosmic.pages.ChoicePreference
+            android:key="usb"
+            android:title="@string/trust_restrict_usb_title"
+            android:entries="@array/shield_usb_names"
+            android:entryValues="@array/shield_usb_values" />
+
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <PreferenceCategory
+        android:key="shield_more"
+        android:title="@string/planet_more">
+
+        <Preference
+            android:key="privacy"
+            android:title="@string/shield_privacy">
+            <intent android:action="android.settings.PRIVACY_SETTINGS" />
+        </Preference>
+
+        <Preference
+            android:key="security"
+            android:title="@string/shield_security">
+            <intent android:action="android.settings.SECURITY_SETTINGS" />
+        </Preference>
+
+    </PreferenceCategory>
+
+</PreferenceScreen>
