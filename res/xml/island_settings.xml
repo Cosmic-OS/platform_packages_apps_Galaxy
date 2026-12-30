@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="island_page"
+    android:title="@string/island_title">
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="island_line">
+
+        <SwitchPreferenceCompat
+            android:persistent="false"
+            android:key="island"
+            android:title="@string/island_title"
+            android:summary="@string/island_summary" />
+
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <PreferenceCategory
+        android:key="tells"
+        android:title="@string/island_tells_title">
+
+        <SwitchPreferenceCompat
+            android:persistent="false"
+            android:key="live"
+            android:title="@string/island_live"
+            android:summary="@string/island_live_line" />
+
+        <SwitchPreferenceCompat
+            android:persistent="false"
+            android:key="apps"
+            android:title="@string/island_apps"
+            android:summary="@string/island_apps_line" />
+
+        <Preference
+            android:key="each_app"
+            android:title="@string/island_each_app"
+            android:summary="@string/island_each_app_line"
+            android:fragment="com.cosmic.galaxy.island.IslandAppsSettings" />
+
+        <SwitchPreferenceCompat
+            android:persistent="false"
+            android:key="music"
+            android:title="@string/island_music"
+            android:summary="@string/island_music_line" />
+
+        <SwitchPreferenceCompat
+            android:persistent="false"
+            android:key="notes"
+            android:title="@string/island_notes"
+            android:summary="@string/island_notes_line" />
+
+        <SwitchPreferenceCompat
+            android:persistent="false"
+            android:key="charging"
+            android:title="@string/island_charging"
+            android:summary="@string/island_charging_line" />
+
+        <SwitchPreferenceCompat
+            android:persistent="false"
+            android:key="sound"
+            android:title="@string/island_sound" />
+
+        <SwitchPreferenceCompat
+            android:persistent="false"
+            android:key="bluetooth"
+            android:title="@string/island_bluetooth"
+            android:summary="@string/island_bluetooth_line" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="look"
+        android:title="@string/island_look_title">
+
+        <app.cosmic.pages.ChoicePreference
+            android:key="fill"
+            android:title="@string/island_fill"
+            android:entries="@array/island_fill_names"
+            android:entryValues="@array/island_fill_values" />
+
+        <SwitchPreferenceCompat
+            android:persistent="false"
+            android:key="light"
+            android:title="@string/island_light"
+            android:summary="@string/island_light_line" />
+
+        <SwitchPreferenceCompat
+            android:persistent="false"
+            android:key="turns"
+            android:title="@string/island_turns" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="touch"
+        android:title="@string/island_touch_title">
+
+        <app.cosmic.pages.ChoicePreference
+            android:key="tap"
+            android:title="@string/island_tap"
+            android:entries="@array/island_tap_names"
+            android:entryValues="@array/island_tap_values" />
+
+        <app.cosmic.pages.ChoicePreference
+            android:key="stays"
+            android:title="@string/island_stays"
+            android:entries="@array/island_stays_names"
+            android:entryValues="@array/island_stays_values" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

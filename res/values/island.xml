@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="island_title">Island</string>
+    <string name="island_summary">A pill round the camera with what is going on</string>
+    <string name="island_tells_title">What it tells</string>
+    <string name="island_look_title">Look</string>
+    <string name="island_touch_title">Touch</string>
+    <string name="island_live">Calls and live updates</string>
+    <string name="island_live_line">Calls, timers and whatever apps send as a live update</string>
+    <string name="island_apps">Busy apps</string>
+    <string name="island_apps_line">Orders, rides, ways and downloads, from apps that only send a notification</string>
+    <string name="island_each_app">Each app</string>
+    <string name="island_each_app_line">Always, while it is busy, or never</string>
+    <string name="island_music">Music</string>
+    <string name="island_music_line">Cover, controls and a line to move through the song</string>
+    <string name="island_notes">Notifications</string>
+    <string name="island_notes_line">Those that don\'t come down as a card, for a moment</string>
+    <string name="island_charging">Charging</string>
+    <string name="island_charging_line">How full the battery is when you plug it in</string>
+    <string name="island_sound">Ring, vibrate and mute</string>
+    <string name="island_bluetooth">Bluetooth</string>
+    <string name="island_bluetooth_line">What has connected, and its battery</string>
+    <string name="island_fill">Colour</string>
+    <string name="island_light">Edge light</string>
+    <string name="island_light_line">Goes round the pill when something is new</string>
+    <string name="island_turns">Turning cover</string>
+    <string name="island_tap">A tap opens</string>
+    <string name="island_stays">Open card stays</string>
+    <string name="island_apps_special">With a wish of their own</string>
+    <string name="island_apps_others">All other apps</string>
+    <string name="island_fill_0">Theme</string>
+    <string name="island_fill_1">Clear</string>
+    <string name="island_fill_2">Black</string>
+    <string name="island_tap_0">Card</string>
+    <string name="island_tap_1">App</string>
+    <string name="island_stays_0">5 s</string>
+    <string name="island_stays_1">8 s</string>
+    <string name="island_stays_2">15 s</string>
+    <string name="island_stays_3">Until I leave</string>
+    <string name="island_wish_0">Always, as long as its notification is there</string>
+    <string name="island_wish_1">While it is busy</string>
+    <string name="island_wish_2">Never</string>
+    <string-array name="island_fill_names" translatable="false">
+        <item>@string/island_fill_0</item>
+        <item>@string/island_fill_1</item>
+        <item>@string/island_fill_2</item>
+    </string-array>
+    <string-array name="island_fill_values" translatable="false">
+        <item>THEME</item>
+        <item>CLEAR</item>
+        <item>BLACK</item>
+    </string-array>
+    <string-array name="island_tap_names" translatable="false">
+        <item>@string/island_tap_0</item>
+        <item>@string/island_tap_1</item>
+    </string-array>
+    <string-array name="island_tap_values" translatable="false">
+        <item>CARD</item>
+        <item>APP</item>
+    </string-array>
+    <string-array name="island_stays_names" translatable="false">
+        <item>@string/island_stays_0</item>
+        <item>@string/island_stays_1</item>
+        <item>@string/island_stays_2</item>
+        <item>@string/island_stays_3</item>
+    </string-array>
+    <string-array name="island_stays_values" translatable="false">
+        <item>5</item>
+        <item>8</item>
+        <item>15</item>
+        <item>0</item>
+    </string-array>
+    <string-array name="island_wish_names" translatable="false">
+        <item>@string/island_wish_0</item>
+        <item>@string/island_wish_1</item>
+        <item>@string/island_wish_2</item>
+    </string-array>
+    <string-array name="island_wish_values" translatable="false">
+        <item>ALWAYS</item>
+        <item>BUSY</item>
+        <item>NEVER</item>
+    </string-array>
+</resources>

@@ -49,8 +49,6 @@
     <string name="horizon_battery_icon">Icon</string>
     <string name="horizon_battery_ring">Ring</string>
     <string name="horizon_battery_number">Number</string>
-    <string name="horizon_drops">Live drops round the camera</string>
-    <string name="horizon_drops_line">Calls, timers and music that are going on</string>
     <string name="control_drawer">Drawer</string>
     <string name="control_opens">A swipe down opens</string>
     <string name="control_opens_sides">Each side</string>

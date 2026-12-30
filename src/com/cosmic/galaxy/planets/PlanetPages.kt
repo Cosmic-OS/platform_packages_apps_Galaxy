@@ -107,13 +107,11 @@ class HorizonSettings : PlanetPage(R.xml.planet_horizon) {
     override fun prepare() {
         choice("clock") { LineageSettings.System.putInt(resolver, LineageSettings.System.STATUS_BAR_CLOCK, it.toInt()) }
         choice("battery") { LineageSettings.System.putInt(resolver, LineageSettings.System.STATUS_BAR_BATTERY_STYLE, it.toInt()) }
-        switch("drops") { on -> change { it.copy(drops = on) } }
     }
 
     override fun read() {
         of<ChoicePreference>("clock").value = LineageSettings.System.getInt(resolver, LineageSettings.System.STATUS_BAR_CLOCK, 2).toString()
         of<ChoicePreference>("battery").value = LineageSettings.System.getInt(resolver, LineageSettings.System.STATUS_BAR_BATTERY_STYLE, 0).toString()
-        of<SwitchPreferenceCompat>("drops").isChecked = choices.drops
     }
 }
 

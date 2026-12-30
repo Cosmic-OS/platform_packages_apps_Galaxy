@@ -37,7 +37,7 @@ object Planets : PageBook {
 
     /** What is reached from the planets, by its folder. */
     private val homes = mapOf(
-        "livedisplay" to Planet.ATMOSPHERE, "hardware" to Planet.ORBIT, "statusbar" to Planet.HORIZON, "applications" to Planet.ATMOSPHERE, "input" to Planet.GRAVITY, "gestures" to Planet.GRAVITY,
+        "livedisplay" to Planet.ATMOSPHERE, "hardware" to Planet.ORBIT, "statusbar" to Planet.HORIZON, "island" to Planet.HORIZON, "applications" to Planet.ATMOSPHERE, "input" to Planet.GRAVITY, "gestures" to Planet.GRAVITY,
         "sounds" to Planet.PULSE, "notificationlight" to Planet.PULSE, "trust" to Planet.SHIELD, "profiles" to Planet.ORBIT, "health" to Planet.ORBIT, "accessories" to Planet.ORBIT,
     )
 

@@ -24,11 +24,11 @@
             android:entries="@array/horizon_battery_names"
             android:entryValues="@array/horizon_battery_values" />
 
-        <SwitchPreferenceCompat
-            android:persistent="false"
-            android:key="drops"
-            android:title="@string/horizon_drops"
-            android:summary="@string/horizon_drops_line" />
+        <Preference
+            android:key="island"
+            android:title="@string/island_title"
+            android:summary="@string/island_summary"
+            android:fragment="com.cosmic.galaxy.island.IslandSettings" />
 
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 

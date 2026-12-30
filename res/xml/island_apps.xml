@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="island_apps"
+    android:title="@string/island_each_app">
+
+    <PreferenceCategory
+        android:key="special"
+        android:title="@string/island_apps_special" />
+
+    <PreferenceCategory
+        android:key="others"
+        android:title="@string/island_apps_others" />
+
+</PreferenceScreen>

@@ -36,6 +36,12 @@
           android:fragment="com.cosmic.galaxy.planets.HorizonSettings"
           lineage:xmlRes="@xml/planet_horizon" />
 
+    <part android:key="island"
+          android:title="@string/island_title"
+          android:summary="@string/island_summary"
+          android:fragment="com.cosmic.galaxy.island.IslandSettings"
+          lineage:xmlRes="@xml/island_settings" />
+
     <part android:key="control"
           android:title="@string/planet_control"
           android:summary="@string/planet_control_line"
