@@ -59,6 +59,7 @@ class GalaxySettings : Fragment() {
         open.setText(R.string.galaxy_open)
         open.isAllCaps = false
         open.textSize = 16f
+        open.gravity = Gravity.CENTER
         open.setPadding(dp(34), 0, dp(34), 0)
         open.setOnClickListener { open(front) }
 
