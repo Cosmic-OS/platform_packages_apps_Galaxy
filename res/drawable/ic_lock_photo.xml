@@ -1,0 +1,9 @@
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.6" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M20,12.5V17a3,3 0,0 1,-3 3H7a3,3 0,0 1,-3 -3V7a3,3 0,0 1,3 -3h5"/>
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.6" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M4.4,17.6l4.2,-4.4a1.6,1.6 0,0 1,2.3 0l6,6.4"/>
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.6" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M18.5,2.8v6 M15.5,5.8h6"/>
+</vector>

@@ -68,6 +68,9 @@ class ScenesProvider : ContentProvider() {
             return if (options.outWidth > 0) Size(options.outWidth, options.outHeight) else null
         }
 
+        /** What stands in front, small, or null if nothing does. */
+        fun front(context: Context): Bitmap? = BitmapFactory.decodeFile(file(context, FRONT).path, BitmapFactory.Options().apply { inSampleSize = 8 })
+
         /**
          * Puts whatever is at [places] in front of the clock, or nothing if there are none. Each place goes from 0 to 1 across and
          * down the picture. Says whether anything was found there. Unless somebody pointed at it, what is found has to be [likely]:

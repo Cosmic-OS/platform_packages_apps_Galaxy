@@ -21,6 +21,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -28,6 +29,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
@@ -67,16 +69,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import app.cosmic.glass.Backdrop
 import app.cosmic.glass.GlassKind
@@ -168,6 +173,8 @@ private fun Editor(startAsleep: Boolean, onDone: () -> Unit) {
         if (isTouched) LockLook.write(resolver, look)
         onDone()
     }
+    // The preview fills the whole window.
+    suspend fun placed(next: LockLook) = withContext(Dispatchers.IO) { Spot(context, IntSize(view.width, view.height), ScenesProvider.front(context)).placed(next) }
     fun clock(how: (Clock) -> Clock) = change(look.copy(clock = how(LockScenes.worn(look, theme.world.id).clock)))
     fun aod(how: (Aod) -> Aod) = change(look.copy(aod = how(look.aod)))
 
@@ -183,7 +190,7 @@ private fun Editor(startAsleep: Boolean, onDone: () -> Unit) {
             }
             if (!kept) return@launch Toast.makeText(context, R.string.lock_photo_failed, Toast.LENGTH_LONG).show()
             // Unless the clock was made by hand, it goes back to one that any picture can bear.
-            change(look.copy(scene = LockScenes.PHOTO, own = look.own + 1, clock = if (look.scene == LockScenes.PHOTO) look.clock else Clock(size = 0.6f, tall = 1.3f, weight = 0.3f, y = 0.26f, shadow = 0.25f)))
+            change(placed(look.copy(scene = LockScenes.PHOTO, own = look.own + 1, depth = true, clock = if (look.scene == LockScenes.PHOTO) look.clock else Clock(size = 0.6f, tall = 1.3f, weight = 0.3f, y = 0.26f, shadow = 0.25f))))
         }
     }
     fun stand(next: List<PointF>) {
@@ -194,7 +201,7 @@ private fun Editor(startAsleep: Boolean, onDone: () -> Unit) {
             isBusy = false
             if (!found && next.isNotEmpty()) return@launch Toast.makeText(context, R.string.lock_cut_nothing, Toast.LENGTH_SHORT).show()
             places = next
-            change(look.copy(own = look.own + 1, depth = true))
+            change(placed(look.copy(own = look.own + 1, depth = true)))
         }
     }
     fun choosePhoto() = picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
@@ -355,15 +362,15 @@ private fun Scenes(look: LockLook, theme: PhoneTheme, choosePhoto: () -> Unit, o
         SceneCard(stringResource(R.string.lock_scene_theme), LockScenes.ofWorld(theme.world.id).id, look.scene == LockScenes.THEME, theme) { onChange(look.copy(scene = LockScenes.THEME, clock = Clock(), dust = LockLook.Dust.NONE)) }
         LockScenes.all.forEach { scene -> SceneCard(stringResource(scene.name), scene.id, look.scene == scene.id, theme) { onChange(with(scene.id)) } }
         val hasPhoto = remember(look.scene) { ScenesProvider.has(context) }
-        SceneCard(stringResource(R.string.lock_scene_photo), if (hasPhoto) LockScenes.PHOTO else null, look.scene == LockScenes.PHOTO, theme, look.own, choosePhoto)
-        SceneCard(stringResource(R.string.lock_scene_none), null, look.scene == LockLook.NONE, theme) { onChange(look.copy(scene = LockLook.NONE)) }
+        SceneCard(stringResource(R.string.lock_scene_photo), if (hasPhoto) LockScenes.PHOTO else null, look.scene == LockScenes.PHOTO, theme, look.own, R.drawable.ic_lock_photo, choosePhoto)
+        SceneCard(stringResource(R.string.lock_scene_none), null, look.scene == LockLook.NONE, theme, icon = R.drawable.ic_lock_wallpaper) { onChange(look.copy(scene = LockLook.NONE)) }
     }
     if (look.scene == LockLook.NONE) Words(stringResource(R.string.lock_scene_none_line), 14, isQuiet = true, modifier = Modifier.padding(horizontal = 22.dp, vertical = 10.dp))
 }
 
 /** A scene as it will look, small and still. */
 @Composable
-private fun SceneCard(name: String, id: String?, isChosen: Boolean, theme: PhoneTheme, own: Int = 0, onClick: () -> Unit) {
+private fun SceneCard(name: String, id: String?, isChosen: Boolean, theme: PhoneTheme, own: Int = 0, @DrawableRes icon: Int = 0, onClick: () -> Unit) {
     Column(Modifier.width(104.dp).selectable(isChosen, role = Role.RadioButton, onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             Modifier.size(100.dp, 204.dp).clip(RoundedCornerShape(20.dp)).background(if (isChosen) LocalTheme.current.accent else Color(0x1FFFFFFF)).padding(if (isChosen) 2.5.dp else 1.dp)
@@ -372,6 +379,8 @@ private fun SceneCard(name: String, id: String?, isChosen: Boolean, theme: Phone
             if (id != null) {
                 val look = remember(id, own) { LockScenes.byId(id)?.look ?: LockLook(scene = id, own = own) }
                 LockStage(look, theme, isAlive = false, isSmall = true)
+            } else if (icon != 0) {
+                Image(painterResource(icon), null, Modifier.align(Alignment.Center).size(30.dp), colorFilter = ColorFilter.tint(LocalTheme.current.accent))
             }
         }
         Words(name, 13, isStrong = isChosen, isQuiet = !isChosen, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))

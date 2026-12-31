@@ -21,6 +21,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
@@ -28,7 +30,9 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
@@ -89,8 +93,11 @@ internal fun Words(text: String, size: Int = 15, isStrong: Boolean = false, isQu
 @Composable
 internal fun Chip(text: String, isChosen: Boolean, role: Role = Role.RadioButton, onClick: () -> Unit) {
     val theme = LocalTheme.current
+    val place = remember { BringIntoViewRequester() }
+    // One that is cut off at the end of its row comes in whole.
+    LaunchedEffect(isChosen) { if (isChosen) place.bringIntoView() }
     Box(
-        Modifier.heightIn(min = 44.dp)
+        Modifier.bringIntoViewRequester(place).heightIn(min = 44.dp)
             .then(if (isChosen) Modifier.glass(22.dp, theme.accent, GlassKind.CHOSEN, plain = theme.accent) else Modifier.drawBehind { drawRoundRect(Color(0x1FFFFFFF), cornerRadius = CornerRadius(size.height / 2)) })
             .selectable(isChosen, role = role, onClick = onClick).padding(horizontal = 17.dp),
         contentAlignment = Alignment.Center,
