@@ -81,7 +81,11 @@ class AtmosphereSettings : PlanetPage(R.xml.planet_atmosphere) {
                 true
             }
         }
-        choice("night") { modes.setNightModeActivated(it == "night") }
+        choice("night") { to ->
+            // SystemUI sees to it when the theme is to decide.
+            change { it.copy(nightOfTheme = to == "theme") }
+            if (to != "theme") modes.setNightModeActivated(to == "night")
+        }
         choice("motion") { PhoneTheme.askLook(resolver, motion = PhoneTheme.Motion.valueOf(it)) }
         choice("letters") { PhoneTheme.askLook(resolver, plain = it == "plain") }
         switch("solid") { PhoneTheme.askLook(resolver, solid = it) }
@@ -94,7 +98,7 @@ class AtmosphereSettings : PlanetPage(R.xml.planet_atmosphere) {
             isEnabled = !theme.solid
         }
         val isNight = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-        of<ChoicePreference>("night").value = if (isNight) "night" else "day"
+        of<ChoicePreference>("night").value = if (choices.nightOfTheme) "theme" else if (isNight) "night" else "day"
         of<ChoicePreference>("motion").value = theme.motion.name
         of<ChoicePreference>("letters").value = if (theme.plain) "plain" else "theme"
         of<SwitchPreferenceCompat>("solid").isChecked = theme.solid

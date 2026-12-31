@@ -31,6 +31,7 @@
     <string name="atmosphere_solid_line">Easier to read, and lighter on the battery</string>
     <string name="atmosphere_feel">Feel</string>
     <string name="atmosphere_night">Night and day</string>
+    <string name="atmosphere_night_theme">Theme</string>
     <string name="atmosphere_night_night">Night</string>
     <string name="atmosphere_night_day">Day</string>
     <string name="atmosphere_motion">Movement</string>
@@ -79,10 +80,12 @@
     <string name="orbit_power">Charging and accessories</string>
 
     <string-array name="atmosphere_night_names" translatable="false">
+        <item>@string/atmosphere_night_theme</item>
         <item>@string/atmosphere_night_night</item>
         <item>@string/atmosphere_night_day</item>
     </string-array>
     <string-array name="atmosphere_night_values" translatable="false">
+        <item>theme</item>
         <item>night</item>
         <item>day</item>
     </string-array>
