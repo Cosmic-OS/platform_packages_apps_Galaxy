@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="lock_title">Lock screen</string>
+    <string name="lock_summary">Scene, clock and depth</string>
+    <string name="lock_aod_title">Always-on display</string>
+    <string name="lock_aod_summary">Its face, what it tells and when it rests</string>
+    <string name="lock_done">Done</string>
+    <string name="lock_none">None</string>
+    <string name="lock_never">Never</string>
+    <string name="lock_preview">Preview. Drag the clock to move it, or use two fingers to size and turn it.</string>
+    <string name="lock_side_lock">Lock screen</string>
+    <string name="lock_side_aod">Always-on</string>
+    <!-- Tabs -->
+    <string name="lock_tab_scene">Scene</string>
+    <string name="lock_tab_clock">Clock</string>
+    <string name="lock_tab_colour">Colour</string>
+    <string name="lock_tab_finish">Finish</string>
+    <string name="lock_tab_place">Place</string>
+    <string name="lock_tab_date">Date and words</string>
+    <string name="lock_tab_picture">Picture</string>
+    <string name="lock_tab_face">Face</string>
+    <string name="lock_tab_light">Light</string>
+    <string name="lock_tab_shows">Shows</string>
+    <string name="lock_tab_rest">Rest</string>
+    <!-- Scenes -->
+    <string name="lock_scene_theme">With the theme</string>
+    <string name="lock_scene_photo">Your photo</string>
+    <string name="lock_scene_none">Wallpaper</string>
+    <string name="lock_scene_none_line">The wallpaper with Android\'s own clock</string>
+    <string name="lock_photo_failed">That picture couldn\'t be opened. Choose another one.</string>
+    <!-- Clock -->
+    <string name="lock_letters">Numerals</string>
+    <string name="lock_face_tall">Monolith</string>
+    <string name="lock_face_square">Module</string>
+    <string name="lock_face_slab">Booster</string>
+    <string name="lock_face_fine">Filament</string>
+    <string name="lock_face_cockpit">Cockpit</string>
+    <string name="lock_lines">Arrangement</string>
+    <string name="lock_lines_one">One line</string>
+    <string name="lock_lines_two">Stacked</string>
+    <string name="lock_lines_sideways">Sideways</string>
+    <string name="lock_size">Size</string>
+    <string name="lock_tall">Height</string>
+    <string name="lock_weight">Weight</string>
+    <string name="lock_gap">Space between digits</string>
+    <string name="lock_lead">Space between lines</string>
+    <string name="lock_hours">Hours</string>
+    <string name="lock_hours_phone">As the phone</string>
+    <string name="lock_hours_24">24 hours</string>
+    <string name="lock_hours_12">12 hours</string>
+    <string name="lock_zero">Zero before a single hour</string>
+    <string name="lock_colon">Colon</string>
+    <string name="lock_seconds">Seconds</string>
+    <string name="lock_seconds_line">Not on the always-on display</string>
+    <!-- Colour -->
+    <string name="lock_colour">Colour</string>
+    <string name="lock_colour_light">The light of the picture</string>
+    <string name="lock_colour_accent">The colour of the theme</string>
+    <string name="lock_colour_own">Your colour</string>
+    <string name="lock_colour_pick">Pick</string>
+    <string name="lock_colour_hours">Hours</string>
+    <string name="lock_colour_minutes">Minutes</string>
+    <string name="lock_colour_into">Runs into</string>
+    <string name="lock_colour_rim">Colour of the rim</string>
+    <string name="lock_colour_shadow">Colour of the shadow</string>
+    <string name="lock_angle">Direction</string>
+    <string name="lock_opacity">Opacity</string>
+    <string name="lock_fade">Dissolves at the foot</string>
+    <!-- Finish -->
+    <string name="lock_fill">Made of</string>
+    <string name="lock_fill_solid">Colour</string>
+    <string name="lock_fill_glass">Glass</string>
+    <string name="lock_fill_outline">Outline</string>
+    <string name="lock_rim">Rim</string>
+    <string name="lock_shadow">Shadow or glow</string>
+    <string name="lock_mirror">Reflection</string>
+    <!-- Place -->
+    <string name="lock_place_line">Drag the clock itself, or use two fingers to size and turn it.</string>
+    <string name="lock_x">Across</string>
+    <string name="lock_y">Down</string>
+    <string name="lock_turn">Turn</string>
+    <string name="lock_lean">Lean</string>
+    <string name="lock_tilt">Tip back</string>
+    <string name="lock_pan">Swing aside</string>
+    <string name="lock_straight">Straighten</string>
+    <!-- Date -->
+    <string name="lock_date_place">Date</string>
+    <string name="lock_above">Above</string>
+    <string name="lock_below">Below</string>
+    <string name="lock_date_format">Written as</string>
+    <string name="lock_words">Your own line</string>
+    <string name="lock_words_hint">A name, a thought</string>
+    <string name="lock_distance">Distance</string>
+    <string name="lock_caps">Capitals</string>
+    <!-- Picture -->
+    <string name="lock_depth">Depth</string>
+    <string name="lock_depth_line">What is near stands in front of the clock</string>
+    <string name="lock_sway">Picture moves with the phone</string>
+    <string name="lock_clock_sway">Clock moves with the phone</string>
+    <string name="lock_dim">Darker</string>
+    <string name="lock_blur">Out of focus</string>
+    <string name="lock_dye">In the colour of the theme</string>
+    <string name="lock_dust">In the air</string>
+    <string name="lock_dust_motes">Dust</string>
+    <string name="lock_dust_embers">Embers</string>
+    <string name="lock_dust_snow">Snow</string>
+    <string name="lock_dust_stars">Stars</string>
+    <string name="lock_cut">In front of the clock</string>
+    <string name="lock_cut_choose">Choose in the photo</string>
+    <string name="lock_cut_line">Tap whatever should stand in front of the clock. Tap again to add more.</string>
+    <string name="lock_cut_busy">Cutting it out…</string>
+    <string name="lock_cut_again">Start over</string>
+    <string name="lock_cut_nothing">Nothing stands out there. Try another place.</string>
+    <!-- Always-on -->
+    <string name="lock_aod_style">Face</string>
+    <string name="lock_aod_same">Lock screen clock</string>
+    <string name="lock_aod_thin">Thin</string>
+    <string name="lock_aod_orbit">Orbit</string>
+    <string name="lock_aod_edge">Edge dial</string>
+    <string name="lock_aod_dial">Hands</string>
+    <string name="lock_aod_arc">Battery ring</string>
+    <string name="lock_aod_words">In words</string>
+    <string name="lock_aod_small">Small</string>
+    <string name="lock_aod_same_line">The clock of the lock screen, drawn as a line. It never leaves its place when the phone wakes.</string>
+    <string name="lock_aod_picture">How much of the picture stays</string>
+    <string name="lock_aod_bright">Brightness</string>
+    <string name="lock_aod_dim">Goes darker after</string>
+    <string name="lock_aod_music">Music</string>
+    <string name="lock_music_line">Title</string>
+    <string name="lock_music_wave">Title and wave</string>
+    <string name="lock_aod_date">Date</string>
+    <string name="lock_aod_battery">Battery</string>
+    <string name="lock_aod_notes">Icons of notifications</string>
+    <string name="lock_aod_sleep">Goes dark after</string>
+    <string name="lock_aod_dark">Rest at night</string>
+    <string name="lock_aod_dark_on">Stay dark at set hours</string>
+    <string name="lock_aod_from">From %1$s</string>
+    <string name="lock_aod_until">Until %1$s</string>
+    <!-- What the preview of the always-on display plays -->
+    <string name="lock_sample_song" translatable="false">Golden Record</string>
+    <string name="lock_sample_artist" translatable="false">Voyager</string>
+</resources>

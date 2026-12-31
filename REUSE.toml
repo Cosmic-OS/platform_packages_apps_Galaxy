@@ -11,3 +11,9 @@ path = "res/drawable-nodpi/color_mode_preview.jpg"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "The LineageOS Project"
 SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "assets/cutter.*"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2023 The MediaPipe Authors"
+SPDX-License-Identifier = "Apache-2.0"

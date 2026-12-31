@@ -42,3 +42,7 @@
     public static ** SEARCH_INDEX_DATA_PROVIDER;
     public static ** SUMMARY_PROVIDER;
 }
+
+# The model that cuts things out of a photo calls back into these.
+-keep class org.tensorflow.lite.** { *; }
+-dontwarn org.tensorflow.lite.**

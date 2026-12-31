@@ -99,6 +99,26 @@
             </intent-filter>
         </provider>
 
+        <!-- The lock screen shows somebody's own picture before the phone was ever unlocked -->
+        <provider
+            android:name=".lock.ScenesProvider"
+            android:authorities="com.cosmic.galaxy.scenes"
+            android:directBootAware="true"
+            android:exported="true"
+            android:permission="android.permission.STATUS_BAR_SERVICE" />
+
+        <activity
+            android:name=".lock.LockEditor"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode"
+            android:exported="true"
+            android:label="@string/lock_title"
+            android:theme="@style/LockEditor">
+            <intent-filter>
+                <action android:name="com.cosmic.galaxy.LOCK_SCREEN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <!-- Accessories settings (Devices category) -->
         <activity-alias
             android:name=".accessories.AccessoriesSettings"

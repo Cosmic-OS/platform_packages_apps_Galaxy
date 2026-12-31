@@ -25,6 +25,11 @@
         <item name="android:windowTranslucentNavigation">true</item>
     </style>
 
+    <style name="LockEditor" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+
     <style name="ProfilesPreferenceStyle">
         <item name="android:layout">@layout/preference_profiles</item>
         <item name="android:widgetLayout">@layout/preference_profiles_widget</item>

@@ -23,18 +23,27 @@ android_app {
     privileged: true,
     privapp_allowlist: "com.cosmic.galaxy.xml",
 
+    jni_libs: ["libtensorflowlite_jni"],
+    use_embedded_native_libs: true,
+
     optimize: {
         optimize: true,
         proguard_flags_files: ["proguard.flags"],
     },
 
     static_libs: [
+        "androidx.activity_activity-compose",
         "androidx.appcompat_appcompat",
+        "androidx.compose.animation_animation",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
         "androidx.dynamicanimation_dynamicanimation",
         "androidx.palette_palette",
         "androidx.recyclerview_recyclerview",
         "//frameworks/libs/systemui:cosmicpageslib",
         "jsr305",
+        "tensorflowlite_java",
         "org.lineageos.platform.internal",
         "SettingsLibPreference",
         "SystemUISharedLib",

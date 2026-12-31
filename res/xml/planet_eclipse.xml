@@ -12,6 +12,28 @@
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="eclipse_lock">
 
+        <Preference
+            android:key="lock_screen"
+            android:title="@string/lock_title"
+            android:summary="@string/lock_summary">
+            <intent
+                android:action="com.cosmic.galaxy.LOCK_SCREEN"
+                android:targetPackage="com.cosmic.galaxy"
+                android:targetClass="com.cosmic.galaxy.lock.LockEditor" />
+        </Preference>
+
+        <Preference
+            android:key="lock_aod"
+            android:title="@string/lock_aod_title"
+            android:summary="@string/lock_aod_summary">
+            <intent
+                android:action="com.cosmic.galaxy.LOCK_SCREEN"
+                android:targetPackage="com.cosmic.galaxy"
+                android:targetClass="com.cosmic.galaxy.lock.LockEditor">
+                <extra android:name="aod" android:value="true" />
+            </intent>
+        </Preference>
+
         <SwitchPreferenceCompat
             android:persistent="false"
             android:key="always_on"
