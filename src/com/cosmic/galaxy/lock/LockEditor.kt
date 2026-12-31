@@ -38,6 +38,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -46,6 +47,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -70,9 +72,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -218,9 +222,20 @@ private fun Editor(startAsleep: Boolean, onDone: () -> Unit) {
     CompositionLocalProvider(LocalBackdrop provides backdrop) {
         Dressed(theme.at(true)) {
             Box(Modifier.fillMaxSize().background(Color.Black)) {
-                Box(Modifier.fillMaxSize().keepFor(backdrop, view) { doze }) {
+                // Below the buttons it is a little smaller, so that nothing covers the date.
+                val aside by animateFloatAsState(if (isFull || places != null) 0f else 1f, label = "aside")
+                val top = WindowInsets.statusBars.getTop(LocalDensity.current)
+                Box(Modifier.fillMaxSize().keepFor(backdrop, view) { doze + aside }) {
                     val news by produceState(AodNews(battery = 82), look.aod.music) { value = AodNews(82, song = context.getString(R.string.lock_sample_song), artist = context.getString(R.string.lock_sample_artist)) }
-                    LockStage(look, theme, state = state, news = { news }, isAlive = !isAsleep && places == null)
+                    val small = Modifier.graphicsLayer {
+                        scaleX = 1 - (1 - SMALL) * aside
+                        scaleY = scaleX
+                        transformOrigin = TransformOrigin(0.5f, 0f)
+                        translationY = (top + 68.dp.toPx()) * aside
+                        shape = RoundedCornerShape((36 * aside).dp)
+                        clip = aside > 0f
+                    }
+                    LockStage(look, theme, small, state, news = { news }, isAlive = !isAsleep && places == null)
                 }
                 val pointed = places
                 if (pointed != null) {
@@ -231,7 +246,7 @@ private fun Editor(startAsleep: Boolean, onDone: () -> Unit) {
                             detectTapGestures { at -> if (size != null) placeInPicture(at, this.size, size.width, size.height).let { stand(pointed + PointF(it.x, it.y)) } }
                         },
                     )
-                } else Hand(clock, enabled = !isAsleep && picking == null, onTap = { isFull = !isFull }) { next -> clock { next } }
+                } else Hand(clock, enabled = !isAsleep && picking == null, scale = if (isFull) 1f else SMALL, onTap = { isFull = !isFull }) { next -> clock { next } }
 
                 AnimatedVisibility(!isFull && places == null, Modifier.align(Alignment.TopCenter), enter = fadeIn(), exit = fadeOut()) {
                     Row(Modifier.statusBarsPadding().padding(top = 8.dp, start = 16.dp, end = 16.dp).fillMaxWidth().widthIn(max = 620.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -307,12 +322,16 @@ private fun Editor(startAsleep: Boolean, onDone: () -> Unit) {
     }
 }
 
+/** How large the preview is while the buttons are there. */
+private const val SMALL = 0.84f
+
 /** One finger moves the clock, two size and turn it. It rests where it is straight and in the middle. */
 @Composable
-private fun Hand(clock: Clock, enabled: Boolean, onTap: () -> Unit, onChange: (Clock) -> Unit) {
+private fun Hand(clock: Clock, enabled: Boolean, scale: Float, onTap: () -> Unit, onChange: (Clock) -> Unit) {
     val now by rememberUpdatedState(clock)
     val change by rememberUpdatedState(onChange)
     val tap by rememberUpdatedState(onTap)
+    val shown by rememberUpdatedState(scale)
     val says = stringResource(R.string.lock_preview)
     Box(
         Modifier.fillMaxSize().semantics { contentDescription = says }
@@ -331,8 +350,8 @@ private fun Hand(clock: Clock, enabled: Boolean, onTap: () -> Unit, onChange: (C
                             y = from.y
                             turn = from.turn
                         }
-                        x = (x + pan.x / size.width).coerceIn(0f, 1f)
-                        y = (y + pan.y / size.height).coerceIn(0.06f, 0.94f)
+                        x = (x + pan.x / size.width / shown).coerceIn(0f, 1f)
+                        y = (y + pan.y / size.height / shown).coerceIn(0.06f, 0.94f)
                         turn = ((turn + rotation + 540f) % 360f) - 180f
                         val next = from.copy(
                             x = if (abs(x - 0.5f) < 0.018f) 0.5f else x, y = y, size = (from.size * zoom).coerceIn(0.15f, 1.4f),
