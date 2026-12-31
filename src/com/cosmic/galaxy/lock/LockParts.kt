@@ -6,6 +6,7 @@
 package com.cosmic.galaxy.lock
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
@@ -21,8 +22,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
@@ -32,9 +31,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -45,6 +47,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -93,23 +98,42 @@ internal fun Words(text: String, size: Int = 15, isStrong: Boolean = false, isQu
 @Composable
 internal fun Chip(text: String, isChosen: Boolean, role: Role = Role.RadioButton, onClick: () -> Unit) {
     val theme = LocalTheme.current
-    val place = remember { BringIntoViewRequester() }
-    // One that is cut off at the end of its row comes in whole.
-    LaunchedEffect(isChosen) { if (isChosen) place.bringIntoView() }
+    val row = LocalRow.current
+    var from by remember { mutableIntStateOf(0) }
+    var width by remember { mutableIntStateOf(0) }
+    val margins = with(LocalDensity.current) { (ROW_MARGIN * 2).roundToPx() }
+    // One that is cut off at the end of its row comes in whole. Only the row moves for it, not the page.
+    LaunchedEffect(isChosen, row) {
+        if (!isChosen || row == null) return@LaunchedEffect
+        withFrameNanos { }
+        val edge = from + width + margins - row.viewportSize
+        if (from < row.value) row.animateScrollTo(from) else if (edge > row.value) row.animateScrollTo(edge)
+    }
     Box(
-        Modifier.bringIntoViewRequester(place).heightIn(min = 44.dp)
+        Modifier.onPlaced { from = it.positionInParent().x.toInt(); width = it.size.width }.heightIn(min = 44.dp)
             .then(if (isChosen) Modifier.glass(22.dp, theme.accent, GlassKind.CHOSEN, plain = theme.accent) else Modifier.drawBehind { drawRoundRect(Color(0x1FFFFFFF), cornerRadius = CornerRadius(size.height / 2)) })
             .selectable(isChosen, role = role, onClick = onClick).padding(horizontal = 17.dp),
         contentAlignment = Alignment.Center,
     ) { Words(text, 15, isStrong = isChosen, colour = if (isChosen) theme.onAccent else null) }
 }
 
+/** The room at both ends of a row. */
+private val ROW_MARGIN = 20.dp
+
+/** The row that a [Chip] stands in. */
+private val LocalRow = staticCompositionLocalOf<ScrollState?> { null }
+
 /** A row that goes on to the side. */
 @Composable
-internal fun Strip(content: @Composable RowScope.() -> Unit) = Row(
-    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 2.dp),
-    horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically, content = content,
-)
+internal fun Strip(content: @Composable RowScope.() -> Unit) {
+    val scroll = rememberScrollState()
+    CompositionLocalProvider(LocalRow provides scroll) {
+        Row(
+            Modifier.fillMaxWidth().horizontalScroll(scroll).padding(horizontal = ROW_MARGIN, vertical = 2.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically, content = content,
+        )
+    }
+}
 
 @Composable
 internal fun Headline(text: String) = Words(text, 14, isStrong = true, isQuiet = true, modifier = Modifier.padding(start = 22.dp, end = 22.dp, top = 16.dp, bottom = 8.dp))
