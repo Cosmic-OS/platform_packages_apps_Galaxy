@@ -17,7 +17,7 @@
     <string name="planet_pulse">Pulse</string>
     <string name="planet_pulse_line">How the phone sounds, feels and glows</string>
     <string name="planet_shield">Shield</string>
-    <string name="planet_shield_line">USB and privacy</string>
+    <string name="planet_shield_line">Privacy and security</string>
     <string name="planet_orbit">Orbit</string>
     <string name="planet_orbit_line">Things that change with place and time</string>
     <string name="galaxy_open">Open</string>
@@ -74,9 +74,6 @@
     <string name="gravity_haptics">Haptics</string>
     <string name="pulse_vibration">Vibration strength</string>
     <string name="pulse_lights">Lights</string>
-    <string name="shield_usb_off">Off</string>
-    <string name="shield_usb_locked">Locked</string>
-    <string name="shield_usb_always">Always</string>
     <string name="shield_privacy">Privacy</string>
     <string name="shield_security">Security</string>
     <string name="orbit_power">Charging and accessories</string>
@@ -142,15 +139,5 @@
     <string-array name="control_volume_values" translatable="false">
         <item>1</item>
         <item>0</item>
-    </string-array>
-    <string-array name="shield_usb_names" translatable="false">
-        <item>@string/shield_usb_off</item>
-        <item>@string/shield_usb_locked</item>
-        <item>@string/shield_usb_always</item>
-    </string-array>
-    <string-array name="shield_usb_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
 </resources>

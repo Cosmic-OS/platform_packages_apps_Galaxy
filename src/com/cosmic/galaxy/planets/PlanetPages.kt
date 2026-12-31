@@ -27,7 +27,6 @@ import com.cosmic.galaxy.SettingsPreferenceFragment
 import com.cosmic.galaxy.utils.DeviceUtils
 
 import lineageos.providers.LineageSettings
-import lineageos.trust.TrustInterface
 
 /** A page that is a planet of Galaxy. */
 abstract class PlanetPage(private val settings: Int) : SettingsPreferenceFragment() {
@@ -162,16 +161,7 @@ class GravitySettings : PlanetPage(R.xml.planet_gravity) {
 class PulseSettings : PlanetPage(R.xml.planet_pulse)
 
 /** What keeps the phone safe. */
-class ShieldSettings : PlanetPage(R.xml.planet_shield) {
-    override fun prepare() {
-        if (!TrustInterface.getInstance(requireContext()).hasUsbRestrictor()) drop("shield_usb")
-        else choice("usb") { LineageSettings.Global.putInt(resolver, LineageSettings.Global.TRUST_RESTRICT_USB, it.toInt()) }
-    }
-
-    override fun read() {
-        findPreference<ChoicePreference>("usb")?.value = LineageSettings.Global.getInt(resolver, LineageSettings.Global.TRUST_RESTRICT_USB, 0).toString()
-    }
-}
+class ShieldSettings : PlanetPage(R.xml.planet_shield)
 
 /** What changes with place and time. */
 class OrbitSettings : PlanetPage(R.xml.planet_orbit)

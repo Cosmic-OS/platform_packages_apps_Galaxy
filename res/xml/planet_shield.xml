@@ -9,19 +9,7 @@
     android:title="@string/planet_shield">
 
     <com.android.settingslib.widget.UntitledPreferenceCategory
-        android:key="shield_usb">
-
-        <app.cosmic.pages.ChoicePreference
-            android:key="usb"
-            android:title="@string/trust_restrict_usb_title"
-            android:entries="@array/shield_usb_names"
-            android:entryValues="@array/shield_usb_values" />
-
-    </com.android.settingslib.widget.UntitledPreferenceCategory>
-
-    <PreferenceCategory
-        android:key="shield_more"
-        android:title="@string/planet_more">
+        android:key="shield_more">
 
         <Preference
             android:key="privacy"
@@ -35,6 +23,6 @@
             <intent android:action="android.settings.SECURITY_SETTINGS" />
         </Preference>
 
-    </PreferenceCategory>
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
 
 </PreferenceScreen>
