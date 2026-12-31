@@ -8,6 +8,7 @@ package com.cosmic.galaxy;
 
 import android.content.ComponentName;
 import android.content.Intent;
+import android.content.res.Resources;
 import android.nfc.NfcAdapter;
 import android.nfc.Tag;
 import android.os.Bundle;
@@ -48,6 +49,13 @@ public class PartsActivity extends CollapsingToolbarBaseActivity implements
     private NFCProfileTagCallback mNfcProfileCallback;
 
     private CharSequence mInitialTitle;
+
+    /** The page of SettingsLib wears a theme of its own when it is made, which has other dialogs. */
+    @Override
+    protected void onApplyThemeResource(Resources.Theme theme, int resid, boolean first) {
+        super.onApplyThemeResource(theme, resid, first);
+        theme.applyStyle(R.style.GalaxyDialogs, true);
+    }
 
     @Override
     public void onCreate(Bundle bundle) {
