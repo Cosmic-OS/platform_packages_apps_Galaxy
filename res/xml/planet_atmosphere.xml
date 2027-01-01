@@ -21,6 +21,75 @@
             android:key="tints"
             android:title="@string/atmosphere_tints" />
 
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="atmosphere_lock"
+        android:title="@string/atmosphere_lock">
+
+        <Preference
+            android:key="lock_screen"
+            android:title="@string/lock_title"
+            android:summary="@string/lock_summary">
+            <intent
+                android:action="com.cosmic.galaxy.LOCK_SCREEN"
+                android:targetPackage="com.cosmic.galaxy"
+                android:targetClass="com.cosmic.galaxy.lock.LockEditor" />
+        </Preference>
+
+        <SwitchPreferenceCompat
+            android:persistent="false"
+            android:key="always_on"
+            android:title="@string/lock_aod_title"
+            android:summary="@string/atmosphere_always_on_line" />
+
+        <Preference
+            android:key="lock_aod"
+            android:title="@string/atmosphere_aod_look"
+            android:summary="@string/lock_aod_summary">
+            <intent
+                android:action="com.cosmic.galaxy.LOCK_SCREEN"
+                android:targetPackage="com.cosmic.galaxy"
+                android:targetClass="com.cosmic.galaxy.lock.LockEditor">
+                <extra android:name="aod" android:value="true" />
+            </intent>
+        </Preference>
+
+        <SwitchPreferenceCompat
+            android:persistent="false"
+            android:key="charging"
+            android:title="@string/atmosphere_charging"
+            android:summary="@string/atmosphere_charging_line" />
+
+        <ListPreference
+            android:persistent="false"
+            android:enabled="false"
+            android:key="shortcut_start"
+            android:title="@string/shortcut_start"
+            android:dialogTitle="@string/shortcut_start"
+            android:summary="%s" />
+
+        <ListPreference
+            android:persistent="false"
+            android:enabled="false"
+            android:key="shortcut_end"
+            android:title="@string/shortcut_end"
+            android:dialogTitle="@string/shortcut_end"
+            android:summary="%s" />
+
+        <Preference
+            android:key="lock"
+            android:title="@string/atmosphere_lock_more"
+            android:summary="@string/atmosphere_lock_more_line">
+            <intent android:action="android.settings.LOCK_SCREEN_SETTINGS" />
+        </Preference>
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="atmosphere_feel"
+        android:title="@string/atmosphere_feel">
+
         <com.android.settingslib.widget.SliderPreference
             android:key="glass"
             android:title="@string/atmosphere_glass"
@@ -32,18 +101,6 @@
             android:key="solid"
             android:title="@string/atmosphere_solid"
             android:summary="@string/atmosphere_solid_line" />
-
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:key="atmosphere_feel"
-        android:title="@string/atmosphere_feel">
-
-        <app.cosmic.pages.ChoicePreference
-            android:key="night"
-            android:title="@string/atmosphere_night"
-            android:entries="@array/atmosphere_night_names"
-            android:entryValues="@array/atmosphere_night_values" />
 
         <app.cosmic.pages.ChoicePreference
             android:key="motion"
@@ -57,25 +114,11 @@
             android:entries="@array/atmosphere_letters_names"
             android:entryValues="@array/atmosphere_letters_values" />
 
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:key="atmosphere_screen"
-        android:title="@string/atmosphere_screen">
-
-        <Preference
-            android:key="wallpaper"
-            android:title="@string/atmosphere_wallpaper">
-            <intent android:action="android.settings.WALLPAPER_SETTINGS" />
-        </Preference>
-
-        <lineageos.preference.LineagePartsPreference
-            android:key="livedisplay"
-            lineage:requiresAction="com.cosmic.galaxy.LIVEDISPLAY_SETTINGS" />
-
-        <lineageos.preference.LineagePartsPreference
-            android:key="long_screen_settings"
-            lineage:requiresConfig="@*lineageos.platform:bool/config_haveHigherAspectRatioScreen" />
+        <SwitchPreferenceCompat
+            android:persistent="false"
+            android:key="night"
+            android:title="@string/atmosphere_night"
+            android:summary="@string/atmosphere_night_line" />
 
     </PreferenceCategory>
 

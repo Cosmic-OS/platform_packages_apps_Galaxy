@@ -19,18 +19,6 @@
         android:key="control" />
 
     <lineageos.preference.LineagePartsPreference
-        android:key="eclipse" />
-
-    <lineageos.preference.LineagePartsPreference
         android:key="gravity" />
-
-    <lineageos.preference.LineagePartsPreference
-        android:key="pulse" />
-
-    <lineageos.preference.LineagePartsPreference
-        android:key="shield" />
-
-    <lineageos.preference.LineagePartsPreference
-        android:key="orbit" />
 
 </PreferenceScreen>

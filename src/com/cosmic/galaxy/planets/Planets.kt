@@ -6,6 +6,9 @@
 package com.cosmic.galaxy.planets
 
 import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.util.Log
 
 import androidx.fragment.app.Fragment
 
@@ -18,17 +21,31 @@ import app.cosmic.pages.Reading
 
 import com.cosmic.galaxy.GalaxySettings
 import com.cosmic.galaxy.R
+import lineageos.preference.PartsList
 
-/** The pages of Galaxy, in the order they stand in its ring. */
-enum class Planet(val part: String, val page: Class<out Fragment>, val globe: Globe, val title: Int, val line: Int) {
+/** What Galaxy has, in the order it stands there. Everything on a planet is Cosmic's own: what Android has is in Settings. */
+enum class Planet(val part: String, val page: Class<out Fragment>?, val globe: Globe, val title: Int, val line: Int) {
     ATMOSPHERE("atmosphere", AtmosphereSettings::class.java, GalaxyPlanets.ATMOSPHERE, R.string.planet_atmosphere, R.string.planet_atmosphere_line),
+    ORBIT("orbit", null, GalaxyPlanets.ORBIT, R.string.planet_orbit, R.string.planet_orbit_line),
     HORIZON("horizon", HorizonSettings::class.java, GalaxyPlanets.HORIZON, R.string.planet_horizon, R.string.planet_horizon_line),
     CONTROL("control", ControlSettings::class.java, GalaxyPlanets.CONTROL, R.string.planet_control, R.string.planet_control_line),
-    ECLIPSE("eclipse", EclipseSettings::class.java, GalaxyPlanets.ECLIPSE, R.string.planet_eclipse, R.string.planet_eclipse_line),
-    GRAVITY("gravity", GravitySettings::class.java, GalaxyPlanets.GRAVITY, R.string.planet_gravity, R.string.planet_gravity_line),
-    PULSE("pulse", PulseSettings::class.java, GalaxyPlanets.PULSE, R.string.planet_pulse, R.string.planet_pulse_line),
-    SHIELD("shield", ShieldSettings::class.java, GalaxyPlanets.SHIELD, R.string.planet_shield, R.string.planet_shield_line),
-    ORBIT("orbit", OrbitSettings::class.java, GalaxyPlanets.ORBIT, R.string.planet_orbit, R.string.planet_orbit_line),
+    GRAVITY("gravity", GravitySettings::class.java, GalaxyPlanets.GRAVITY, R.string.planet_gravity, R.string.planet_gravity_line);
+
+    /** Opens it. The launcher keeps its settings itself, and shows them on pages of its own. */
+    fun open(context: Context) {
+        val intent = if (page == null) Intent(HOME_SETTINGS).setPackage(LAUNCHER)
+        else Intent(PartsList.PARTS_ACTION_PREFIX + "." + part).setComponent(PartsList.LINEAGEPARTS_ACTIVITY)
+        runCatching { context.startActivity(intent) }.onFailure { Log.w("Galaxy", "$this can't be opened", it) }
+    }
+
+    companion object {
+        const val LAUNCHER = "com.android.launcher3"
+        const val HOME_SETTINGS = "com.cosmic.launcher.HOME_SETTINGS"
+        const val DRAWER_SETTINGS = "com.cosmic.launcher.DRAWER_SETTINGS"
+
+        /** Where the launcher's pages are. */
+        const val SETTINGS_ACTIVITY = "app.cosmic.settings.HomeSettings"
+    }
 }
 
 object Planets : PageBook {
@@ -36,10 +53,7 @@ object Planets : PageBook {
         Planet.entries.firstOrNull { it.page == fragment.javaClass }?.let { planet -> Page(planet.globe) { Reading("", null, it.getString(planet.line)) } }
 
     /** What is reached from the planets, by its folder. */
-    private val homes = mapOf(
-        "livedisplay" to Planet.ATMOSPHERE, "hardware" to Planet.ORBIT, "statusbar" to Planet.HORIZON, "island" to Planet.HORIZON, "applications" to Planet.ATMOSPHERE, "input" to Planet.GRAVITY, "gestures" to Planet.GRAVITY,
-        "sounds" to Planet.PULSE, "notificationlight" to Planet.PULSE, "trust" to Planet.SHIELD, "profiles" to Planet.ORBIT, "health" to Planet.ORBIT, "accessories" to Planet.ORBIT,
-    )
+    private val homes = mapOf("statusbar" to Planet.HORIZON, "island" to Planet.HORIZON, "input" to Planet.GRAVITY)
 
     /** What is on a planet is under that planet. */
     override fun planetOf(activity: Activity, fragment: Fragment?): Globe? {

@@ -22,13 +22,6 @@
         <lineageos.preference.LineagePartsPreference
             android:key="power_menu" />
 
-        <lineageos.preference.LineageSystemSettingSwitchPreference
-            android:key="torch_long_press_power_gesture"
-            android:title="@string/torch_long_press_power_gesture_title"
-            android:summary="@string/torch_long_press_power_gesture_desc"
-            android:defaultValue="false"
-            lineage:requiresConfig="@*android:bool/config_supportLongPressPowerWhenNonInteractive" />
-
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -37,24 +30,6 @@
 
         <lineageos.preference.LineagePartsPreference
             android:key="button_settings" />
-
-        <Preference
-            android:key="navigation"
-            android:title="@string/gravity_navigation">
-            <intent android:action="com.android.settings.GESTURE_NAVIGATION_SETTINGS" />
-        </Preference>
-
-        <lineageos.preference.LineagePartsPreference
-            android:key="touchscreen_gesture_settings"
-            lineage:requiresFeature="lineagehardware:FEATURE_TOUCHSCREEN_GESTURES" />
-
-        <Preference
-            android:key="haptics"
-            android:title="@string/gravity_haptics">
-            <intent android:action="android.intent.action.MAIN"
-                android:targetPackage="com.android.settings"
-                android:targetClass="com.android.settings.Settings$VibrationSettingsActivity" />
-        </Preference>
 
     </PreferenceCategory>
 

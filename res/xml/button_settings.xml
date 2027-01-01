@@ -84,11 +84,6 @@
         android:key="power_key"
         android:title="@string/hardware_keys_power_key_title" >
 
-        <Preference
-            android:key="power_menu"
-            android:title="@string/power_menu_title"
-            android:fragment="com.cosmic.galaxy.input.PowerMenuActions" />
-
         <SwitchPreferenceCompat
             android:key="power_end_call"
             android:title="@string/power_end_call_title"
@@ -302,13 +297,6 @@
             android:key="swap_volume_buttons"
             android:title="@string/swap_volume_buttons_title"
             android:summary="@string/swap_volume_buttons_summary" />
-
-        <lineageos.preference.LineageSecureSettingListPreference
-            android:key="volume_panel_on_left"
-            android:title="@string/volume_panel_position_title"
-            android:entries="@array/volume_panel_position_entries"
-            android:entryValues="@array/volume_panel_position_values"
-            app:useSimpleSummaryProvider="true" />
     </PreferenceCategory>
 
     <PreferenceCategory

@@ -5,23 +5,15 @@
 -->
 <resources>
     <string name="planet_atmosphere">Atmosphere</string>
-    <string name="planet_atmosphere_line">Theme, glass and movement, for the whole phone</string>
+    <string name="planet_atmosphere_line">Theme, lock screen and always-on display</string>
     <string name="planet_horizon">Horizon</string>
-    <string name="planet_horizon_line">The line at the top of every screen</string>
+    <string name="planet_horizon_line">Status bar: clock, battery and island</string>
     <string name="planet_control">Control</string>
-    <string name="planet_control_line">Everything you pull down or slide in</string>
-    <string name="planet_eclipse">Eclipse</string>
-    <string name="planet_eclipse_line">What you see before you unlock</string>
+    <string name="planet_control_line">Notification drawer and volume</string>
     <string name="planet_gravity">Gravity</string>
-    <string name="planet_gravity_line">Buttons, gestures and the power menu</string>
-    <string name="planet_pulse">Pulse</string>
-    <string name="planet_pulse_line">How the phone sounds, feels and glows</string>
-    <string name="planet_shield">Shield</string>
-    <string name="planet_shield_line">Privacy and security</string>
+    <string name="planet_gravity_line">Power menu and buttons</string>
     <string name="planet_orbit">Orbit</string>
-    <string name="planet_orbit_line">Things that change with place and time</string>
-    <string name="galaxy_open">Open</string>
-    <string name="planet_more">More</string>
+    <string name="planet_orbit_line">Home screen and app drawer</string>
     <string name="atmosphere_theme">Theme</string>
     <string name="atmosphere_worlds">World</string>
     <string name="atmosphere_tints">Theme colour</string>
@@ -29,11 +21,20 @@
     <string name="atmosphere_glass_line">From clear to frosted</string>
     <string name="atmosphere_solid">Solid cards instead of glass</string>
     <string name="atmosphere_solid_line">Easier to read, and lighter on the battery</string>
+    <string name="atmosphere_lock">Lock screen</string>
+    <string name="atmosphere_always_on_line">Time and alerts while the screen is off</string>
+    <string name="atmosphere_aod_look">Always-on style</string>
+    <string name="atmosphere_charging">Charging eclipse</string>
+    <string name="atmosphere_charging_line">Shows when you plug the phone in</string>
+    <string name="shortcut_start">Left shortcut</string>
+    <string name="shortcut_end">Right shortcut</string>
+    <string name="shortcut_none">None</string>
+    <string name="shortcut_not_ready">%1$s has to be set up first</string>
+    <string name="atmosphere_lock_more">Notifications and widgets</string>
+    <string name="atmosphere_lock_more_line">What the lock screen shows, and when it wakes up</string>
+    <string name="atmosphere_night_line">When off, Dark theme in Display decides</string>
     <string name="atmosphere_feel">Feel</string>
-    <string name="atmosphere_night">Night and day</string>
-    <string name="atmosphere_night_theme">Theme</string>
-    <string name="atmosphere_night_night">Night</string>
-    <string name="atmosphere_night_day">Day</string>
+    <string name="atmosphere_night">Theme chooses dark or light</string>
     <string name="atmosphere_motion">Movement</string>
     <string name="atmosphere_motion_full">Full</string>
     <string name="atmosphere_motion_calm">Calm</string>
@@ -41,15 +42,23 @@
     <string name="atmosphere_letters">Big letters</string>
     <string name="atmosphere_letters_theme">Theme</string>
     <string name="atmosphere_letters_plain">Plain</string>
-    <string name="atmosphere_screen">Screen</string>
-    <string name="atmosphere_wallpaper">Wallpaper &amp; style</string>
     <string name="horizon_clock">Clock</string>
+    <string name="horizon_live">Live</string>
+    <string name="horizon_clock_place">Side</string>
+    <string name="horizon_clock_hide">Hide on the home screen</string>
     <string name="horizon_clock_left">Left</string>
     <string name="horizon_clock_right">Right</string>
     <string name="horizon_battery">Battery</string>
+    <string name="horizon_battery_look">Style</string>
     <string name="horizon_battery_icon">Icon</string>
     <string name="horizon_battery_ring">Ring</string>
     <string name="horizon_battery_number">Number</string>
+    <string name="horizon_percent_none">Hidden</string>
+    <string name="horizon_percent_inside">Inside</string>
+    <string name="horizon_percent_beside">Beside</string>
+    <string name="horizon_icons">Icons</string>
+    <string name="horizon_icons_line">Choose which ones are shown</string>
+    <string name="control_auto_brightness">Auto brightness button</string>
     <string name="control_drawer">Drawer</string>
     <string name="control_opens">A swipe down opens</string>
     <string name="control_opens_sides">Each side</string>
@@ -60,35 +69,13 @@
     <string name="control_volume">Volume</string>
     <string name="control_volume_left">Left</string>
     <string name="control_volume_right">Right</string>
-    <string name="control_sound">Sound &amp; vibration</string>
-    <string name="eclipse_always_on">Always-on display</string>
-    <string name="eclipse_always_on_line">Time and alerts while the screen is off</string>
-    <string name="eclipse_charging">Charging eclipse</string>
-    <string name="eclipse_charging_line">Shows when you plug the phone in</string>
-    <string name="eclipse_lock">Lock screen</string>
-    <string name="eclipse_lock_line">Shortcuts, clock and notifications</string>
     <string name="gravity_power">Power</string>
     <string name="gravity_power_sky">Power menu as a black hole</string>
     <string name="gravity_power_sky_line">Drag what you want into it</string>
-    <string name="gravity_buttons">Buttons and gestures</string>
-    <string name="gravity_navigation">Navigation</string>
-    <string name="gravity_haptics">Haptics</string>
-    <string name="pulse_vibration">Vibration strength</string>
-    <string name="pulse_lights">Lights</string>
-    <string name="shield_privacy">Privacy</string>
-    <string name="shield_security">Security</string>
-    <string name="orbit_power">Charging and accessories</string>
+    <string name="gravity_buttons">Buttons</string>
+    <string name="gravity_buttons_line">Navigation bar, power and volume keys</string>
+    <string name="gravity_power_line">What it offers, such as a screenshot or a restart</string>
 
-    <string-array name="atmosphere_night_names" translatable="false">
-        <item>@string/atmosphere_night_theme</item>
-        <item>@string/atmosphere_night_night</item>
-        <item>@string/atmosphere_night_day</item>
-    </string-array>
-    <string-array name="atmosphere_night_values" translatable="false">
-        <item>theme</item>
-        <item>night</item>
-        <item>day</item>
-    </string-array>
     <string-array name="atmosphere_motion_names" translatable="false">
         <item>@string/atmosphere_motion_full</item>
         <item>@string/atmosphere_motion_calm</item>
@@ -125,6 +112,16 @@
         <item>1</item>
         <item>2</item>
     </string-array>
+    <string-array name="horizon_percent_names" translatable="false">
+        <item>@string/horizon_percent_none</item>
+        <item>@string/horizon_percent_inside</item>
+        <item>@string/horizon_percent_beside</item>
+    </string-array>
+    <string-array name="horizon_percent_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
     <string-array name="control_opens_names" translatable="false">
         <item>@string/control_opens_sides</item>
         <item>@string/control_opens_alerts</item>
@@ -143,4 +140,10 @@
         <item>1</item>
         <item>0</item>
     </string-array>
+
+    <!-- What the search of Settings finds of the launcher's own pages -->
+    <string name="orbit_home">Home screen</string>
+    <string name="orbit_home_words">launcher, grid, layout, icons, dots, discover</string>
+    <string name="orbit_drawer">App drawer</string>
+    <string name="orbit_drawer_words">all apps, hidden apps, favourites, categories, wheel</string>
 </resources>

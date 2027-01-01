@@ -5,14 +5,13 @@
 
 package com.cosmic.galaxy.planets
 
-import android.app.UiModeManager
 import android.content.ContentResolver
-import android.content.res.Configuration
 import android.hardware.display.AmbientDisplayConfiguration
+import android.os.BatteryManager
 import android.os.Bundle
 import android.os.UserHandle
 import android.provider.Settings
-
+import android.text.format.DateFormat
 import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
 
@@ -20,6 +19,7 @@ import app.cosmic.pages.ChoicePreference
 import app.cosmic.world.PhoneChoices
 import app.cosmic.world.PhoneTheme
 
+import com.android.settingslib.fuelgauge.BatteryUtils
 import com.android.settingslib.widget.SliderPreference
 
 import com.cosmic.galaxy.R
@@ -67,10 +67,8 @@ abstract class PlanetPage(private val settings: Int) : SettingsPreferenceFragmen
     protected val choices get() = PhoneChoices.read(resolver)
 }
 
-/** How the phone looks. */
+/** How the phone looks, locked and unlocked. */
 class AtmosphereSettings : PlanetPage(R.xml.planet_atmosphere) {
-    private val modes get() = requireContext().getSystemService(UiModeManager::class.java)!!
-
     override fun prepare() {
         of<SliderPreference>("glass").apply {
             min = 0
@@ -81,14 +79,25 @@ class AtmosphereSettings : PlanetPage(R.xml.planet_atmosphere) {
                 true
             }
         }
-        choice("night") { to ->
-            // SystemUI sees to it when the theme is to decide.
-            change { it.copy(nightOfTheme = to == "theme") }
-            if (to != "theme") modes.setNightModeActivated(to == "night")
-        }
+        // SystemUI sees to it when the theme is to decide.
+        switch("night") { on -> change { it.copy(nightOfTheme = on) } }
         choice("motion") { PhoneTheme.askLook(resolver, motion = PhoneTheme.Motion.valueOf(it)) }
         choice("letters") { PhoneTheme.askLook(resolver, plain = it == "plain") }
-        switch("solid") { PhoneTheme.askLook(resolver, solid = it) }
+        switch("solid") {
+            PhoneTheme.askLook(resolver, solid = it)
+            of<SliderPreference>("glass").isEnabled = !it
+        }
+        if (!AmbientDisplayConfiguration(requireContext()).alwaysOnAvailableForUser(UserHandle.myUserId())) {
+            drop("always_on")
+            drop("lock_aod")
+        } else {
+            switch("always_on") { on ->
+                Settings.Secure.putInt(resolver, Settings.Secure.DOZE_ALWAYS_ON, if (on) 1 else 0)
+                of<Preference>("lock_aod").isEnabled = on
+            }
+        }
+        switch("charging") { on -> change { it.copy(chargingSky = on) } }
+        LockShortcuts(requireContext()).fill(listOf(of("shortcut_start"), of("shortcut_end")))
     }
 
     override fun read() {
@@ -97,24 +106,54 @@ class AtmosphereSettings : PlanetPage(R.xml.planet_atmosphere) {
             value = Math.round(theme.glass * 20)
             isEnabled = !theme.solid
         }
-        val isNight = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-        of<ChoicePreference>("night").value = if (choices.nightOfTheme) "theme" else if (isNight) "night" else "day"
+        of<SwitchPreferenceCompat>("night").isChecked = choices.nightOfTheme
         of<ChoicePreference>("motion").value = theme.motion.name
         of<ChoicePreference>("letters").value = if (theme.plain) "plain" else "theme"
         of<SwitchPreferenceCompat>("solid").isChecked = theme.solid
+        findPreference<SwitchPreferenceCompat>("always_on")?.let {
+            it.isChecked = AmbientDisplayConfiguration(requireContext()).alwaysOnEnabled(UserHandle.myUserId())
+            of<Preference>("lock_aod").isEnabled = it.isChecked
+        }
+        of<SwitchPreferenceCompat>("charging").isChecked = choices.chargingSky
     }
 }
 
 /** The line at the top of every screen. */
 class HorizonSettings : PlanetPage(R.xml.planet_horizon) {
     override fun prepare() {
-        choice("clock") { LineageSettings.System.putInt(resolver, LineageSettings.System.STATUS_BAR_CLOCK, it.toInt()) }
-        choice("battery") { LineageSettings.System.putInt(resolver, LineageSettings.System.STATUS_BAR_BATTERY_STYLE, it.toInt()) }
+        keep("clock", LineageSettings.System.STATUS_BAR_CLOCK)
+        keep("am_pm", LineageSettings.System.STATUS_BAR_AM_PM)
+        keep("battery", LineageSettings.System.STATUS_BAR_BATTERY_STYLE) { fitPercent(it) }
+        keep("percent", LineageSettings.System.STATUS_BAR_SHOW_BATTERY_PERCENT)
+        if (BatteryUtils.getBatteryIntent(requireContext())?.getBooleanExtra(BatteryManager.EXTRA_PRESENT, true) == false) drop("horizon_battery")
     }
 
     override fun read() {
-        of<ChoicePreference>("clock").value = LineageSettings.System.getInt(resolver, LineageSettings.System.STATUS_BAR_CLOCK, 2).toString()
-        of<ChoicePreference>("battery").value = LineageSettings.System.getInt(resolver, LineageSettings.System.STATUS_BAR_BATTERY_STYLE, 0).toString()
+        val system = { name: String, usual: Int -> LineageSettings.System.getInt(resolver, name, usual).toString() }
+        // What was hidden among the icons has nothing to choose.
+        val hidden = Settings.Secure.getString(resolver, "icon_blacklist").orEmpty().split(',')
+        of<Preference>("horizon_clock").isVisible = "clock" !in hidden
+        of<ChoicePreference>("clock").value = system(LineageSettings.System.STATUS_BAR_CLOCK, 2)
+        of<ChoicePreference>("am_pm").apply {
+            isVisible = !DateFormat.is24HourFormat(context)
+            value = system(LineageSettings.System.STATUS_BAR_AM_PM, 2)
+        }
+        findPreference<Preference>("horizon_battery")?.isVisible = "battery" !in hidden
+        findPreference<ChoicePreference>("battery")?.let {
+            it.value = system(LineageSettings.System.STATUS_BAR_BATTERY_STYLE, 0)
+            of<ChoicePreference>("percent").value = system(LineageSettings.System.STATUS_BAR_SHOW_BATTERY_PERCENT, 0)
+            fitPercent(it.value)
+        }
+    }
+
+    /** A battery that is a number already says how full it is. */
+    private fun fitPercent(style: String?) {
+        of<Preference>("percent").isVisible = style != "2"
+    }
+
+    private fun keep(key: String, setting: String, then: (String) -> Unit = {}) = choice(key) {
+        LineageSettings.System.putInt(resolver, setting, it.toInt())
+        then(it)
     }
 }
 
@@ -134,38 +173,13 @@ class ControlSettings : PlanetPage(R.xml.planet_control) {
     }
 }
 
-/** What is seen before the phone is unlocked. */
-class EclipseSettings : PlanetPage(R.xml.planet_eclipse) {
-    override fun prepare() {
-        val screen = AmbientDisplayConfiguration(requireContext())
-        if (!screen.alwaysOnAvailableForUser(UserHandle.myUserId())) drop("always_on")
-        else switch("always_on") { Settings.Secure.putInt(resolver, Settings.Secure.DOZE_ALWAYS_ON, if (it) 1 else 0) }
-        switch("charging") { on -> change { it.copy(chargingSky = on) } }
-    }
-
-    override fun read() {
-        findPreference<SwitchPreferenceCompat>("always_on")?.isChecked = AmbientDisplayConfiguration(requireContext()).alwaysOnEnabled(UserHandle.myUserId())
-        of<SwitchPreferenceCompat>("charging").isChecked = choices.chargingSky
-    }
-}
-
-/** What is pressed, held and swiped. */
+/** What is pressed and held. */
 class GravitySettings : PlanetPage(R.xml.planet_gravity) {
     override fun prepare() {
         switch("power_sky") { on -> change { it.copy(powerSky = on) } }
-        if (!DeviceUtils.deviceSupportsFlashLight(requireContext())) drop("torch_long_press_power_gesture")
     }
 
     override fun read() {
         of<SwitchPreferenceCompat>("power_sky").isChecked = choices.powerSky
     }
 }
-
-/** How the phone sounds, feels and glows. */
-class PulseSettings : PlanetPage(R.xml.planet_pulse)
-
-/** What keeps the phone safe. */
-class ShieldSettings : PlanetPage(R.xml.planet_shield)
-
-/** What changes with place and time. */
-class OrbitSettings : PlanetPage(R.xml.planet_orbit)

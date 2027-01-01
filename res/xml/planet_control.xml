@@ -27,7 +27,8 @@
 
         <lineageos.preference.LineageSecureSettingSwitchPreference
             android:key="qs_show_auto_brightness"
-            android:title="@string/status_bar_brightness_slider_auto_title"
+            android:title="@string/control_auto_brightness"
+            lineage:requiresConfig="@*android:bool/config_automatic_brightness_available"
             android:defaultValue="true" />
 
     </PreferenceCategory>
@@ -41,12 +42,6 @@
             android:title="@string/volume_panel_position_title"
             android:entries="@array/control_volume_names"
             android:entryValues="@array/control_volume_values" />
-
-        <Preference
-            android:key="sound"
-            android:title="@string/control_sound">
-            <intent android:action="android.settings.SOUND_SETTINGS" />
-        </Preference>
 
     </PreferenceCategory>
 
