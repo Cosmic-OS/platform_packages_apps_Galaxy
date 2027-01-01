@@ -72,6 +72,18 @@ import app.cosmic.lock.LockLook
 import app.cosmic.world.Face
 import app.cosmic.world.PhoneTheme
 import java.text.NumberFormat
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import android.graphics.RectF
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
+import app.cosmic.glass.KnobGlass
+import kotlin.math.abs
 
 internal val LocalTheme = staticCompositionLocalOf { PhoneTheme.of(null) }
 
@@ -99,6 +111,7 @@ internal fun Words(text: String, size: Int = 15, isStrong: Boolean = false, isQu
 internal fun Chip(text: String, isChosen: Boolean, role: Role = Role.RadioButton, onClick: () -> Unit) {
     val theme = LocalTheme.current
     val row = LocalRow.current
+    val touch = remember { MutableInteractionSource() }
     var from by remember { mutableIntStateOf(0) }
     var width by remember { mutableIntStateOf(0) }
     val margins = with(LocalDensity.current) { (ROW_MARGIN * 2).roundToPx() }
@@ -111,8 +124,8 @@ internal fun Chip(text: String, isChosen: Boolean, role: Role = Role.RadioButton
     }
     Box(
         Modifier.onPlaced { from = it.positionInParent().x.toInt(); width = it.size.width }.heightIn(min = 44.dp)
-            .then(if (isChosen) Modifier.glass(22.dp, theme.accent, GlassKind.CHOSEN, plain = theme.accent) else Modifier.drawBehind { drawRoundRect(Color(0x1FFFFFFF), cornerRadius = CornerRadius(size.height / 2)) })
-            .selectable(isChosen, role = role, onClick = onClick).padding(horizontal = 17.dp),
+            .then(if (isChosen) Modifier.glass(22.dp, theme.accent, GlassKind.CHOSEN, plain = theme.accent, touch = touch) else Modifier.drawBehind { drawRoundRect(Color(0x1FFFFFFF), cornerRadius = CornerRadius(size.height / 2)) })
+            .selectable(isChosen, touch, LocalIndication.current, role = role, onClick = onClick).padding(horizontal = 17.dp),
         contentAlignment = Alignment.Center,
     ) { Words(text, 15, isStrong = isChosen, colour = if (isChosen) theme.onAccent else null) }
 }
@@ -151,6 +164,10 @@ internal fun Rail(title: String, value: Float, from: Float = 0f, to: Float = 1f,
     val theme = LocalTheme.current
     val change by rememberUpdatedState(onChange)
     val isFlipped = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val glass = remember { KnobGlass() }
+    var isHeld by remember { mutableStateOf(false) }
+    var isDragged by remember { mutableStateOf(false) }
+    val clear by animateFloatAsState(if (isHeld) 1f else 0f, spring(0.6f, 500f), label = "drop")
     fun set(share: Float) {
         val at = (if (isFlipped) 1 - share else share).coerceIn(0f, 1f)
         val next = from + (to - from) * at
@@ -170,8 +187,31 @@ internal fun Rail(title: String, value: Float, from: Float = 0f, to: Float = 1f,
         }
         Canvas(
             Modifier.fillMaxWidth().height(36.dp)
-                .pointerInput(isFlipped, from, to) { detectTapGestures { set((it.x - 11.dp.toPx()) / (size.width - 22.dp.toPx())) } }
-                .pointerInput(isFlipped, from, to) { detectHorizontalDragGestures { touch, _ -> touch.consume(); set((touch.position.x - 11.dp.toPx()) / (size.width - 22.dp.toPx())) } },
+                .pointerInput(isFlipped, from, to) {
+                    detectTapGestures(
+                        onPress = {
+                            isHeld = true
+                            // Whoever drags it takes over.
+                            if (tryAwaitRelease() || !isDragged) isHeld = false
+                        },
+                    ) { set((it.x - 11.dp.toPx()) / (size.width - 22.dp.toPx())) }
+                }
+                .pointerInput(isFlipped, from, to) {
+                    fun drop() {
+                        isDragged = false
+                        isHeld = false
+                    }
+                    detectHorizontalDragGestures(
+                        onDragStart = {
+                            isDragged = true
+                            isHeld = true
+                        },
+                        onDragEnd = ::drop, onDragCancel = ::drop,
+                    ) { touch, _ ->
+                        touch.consume()
+                        set((touch.position.x - 11.dp.toPx()) / (size.width - 22.dp.toPx()))
+                    }
+                },
         ) {
             val r = 11.dp.toPx()
             fun x(of: Float) = ((of - from) / (to - from)).coerceIn(0f, 1f).let { r + (if (isFlipped) 1 - it else it) * (size.width - 2 * r) }
@@ -180,8 +220,16 @@ internal fun Rail(title: String, value: Float, from: Float = 0f, to: Float = 1f,
             drawLine(Color(0x33FFFFFF), Offset(r, y), Offset(size.width - r, y), 4.dp.toPx(), androidx.compose.ui.graphics.StrokeCap.Round)
             drawLine(theme.accent, Offset(start, y), Offset(x(value), y), 4.dp.toPx(), androidx.compose.ui.graphics.StrokeCap.Round)
             if (usual != null && usual > from && usual < to) drawCircle(Color(0xB3FFFFFF), 3.dp.toPx(), Offset(start, y))
-            drawCircle(Color(0x40000000), r + 1.5f.dp.toPx(), Offset(x(value), y + 1.dp.toPx()))
-            drawCircle(Color.White, r, Offset(x(value), y))
+            val drop = clear.coerceIn(0f, 1f)
+            val at = x(value)
+            drawCircle(Color(0x40000000), r + 1.5f.dp.toPx(), Offset(at, y + 1.dp.toPx()), alpha = 1f - drop)
+            val rest = Color(0x33FFFFFF).toArgb()
+            glass.draw(
+                drawContext.canvas.nativeCanvas, at, y, r * 2, Color.White.toArgb(), drop, 0f,
+                RectF(0f, y - 2.dp.toPx(), size.width, y + 2.dp.toPx()),
+                (if (isFlipped) rest else theme.accent.toArgb()), (if (isFlipped) theme.accent.toArgb() else rest), at,
+                RectF(-r, 0f, size.width + r, size.height), density,
+            )
         }
     }
 }
@@ -190,8 +238,14 @@ internal fun Rail(title: String, value: Float, from: Float = 0f, to: Float = 1f,
 @Composable
 internal fun Toggle(title: String, isOn: Boolean, line: String? = null, onChange: (Boolean) -> Unit) {
     val theme = LocalTheme.current
+    val touch = remember { MutableInteractionSource() }
+    val isPressed by touch.collectIsPressedAsState()
+    val knob by animateFloatAsState(if (isOn) 1f else 0f, spring(0.75f, 420f), label = "switch")
+    // It stays a drop until it has arrived.
+    val clear by animateFloatAsState(if (isPressed || abs(knob - if (isOn) 1f else 0f) > 0.04f) 1f else 0f, spring(0.6f, 500f), label = "drop")
+    val glass = remember { KnobGlass() }
     Row(
-        Modifier.fillMaxWidth().toggleable(isOn, role = Role.Switch, onValueChange = onChange).padding(horizontal = 22.dp, vertical = 11.dp),
+        Modifier.fillMaxWidth().toggleable(isOn, touch, LocalIndication.current, role = Role.Switch, onValueChange = onChange).padding(horizontal = 22.dp, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
@@ -201,10 +255,17 @@ internal fun Toggle(title: String, isOn: Boolean, line: String? = null, onChange
         Spacer(Modifier.width(14.dp))
         Canvas(Modifier.size(50.dp, 28.dp)) {
             val r = CornerRadius(size.height / 2)
-            drawRoundRect(if (isOn) theme.accent else Color(0x33FFFFFF), cornerRadius = r)
-            if (!isOn) drawRoundRect(Color(0x4DFFFFFF), Offset(1f, 1f), Size(size.width - 2, size.height - 2), r, Stroke(1.dp.toPx()))
-            val isEnd = isOn == (layoutDirection == LayoutDirection.Ltr)
-            drawCircle(if (isOn) theme.onAccent else Color.White, size.height / 2 - 4.dp.toPx(), Offset(if (isEnd) size.width - size.height / 2 else size.height / 2, size.height / 2))
+            val share = knob.coerceIn(0f, 1f)
+            val track = lerp(Color(0x33FFFFFF), theme.accent, share)
+            drawRoundRect(track, cornerRadius = r)
+            drawRoundRect(Color(0x4DFFFFFF), Offset(1f, 1f), Size(size.width - 2, size.height - 2), r, Stroke(1.dp.toPx()), alpha = 1f - share)
+            val along = if (layoutDirection == LayoutDirection.Ltr) share else 1f - share
+            val lane = RectF(0f, 0f, size.width, size.height)
+            glass.draw(
+                drawContext.canvas.nativeCanvas, size.height / 2 + (size.width - size.height) * along, size.height / 2, size.height - 8.dp.toPx(),
+                lerp(Color.White, theme.onAccent, share).toArgb(), clear.coerceIn(0f, 1f), 0f, lane, track.toArgb(), track.toArgb(), 0f,
+                RectF(lane).apply { inset(0f, -2.dp.toPx()) }, density,
+            )
         }
     }
 }
