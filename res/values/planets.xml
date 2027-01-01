@@ -5,7 +5,7 @@
 -->
 <resources>
     <string name="planet_atmosphere">Atmosphere</string>
-    <string name="planet_atmosphere_line">Theme, lock screen and always-on display</string>
+    <string name="planet_atmosphere_line">Theme, lock screen and Always-On Display</string>
     <string name="planet_horizon">Horizon</string>
     <string name="planet_horizon_line">Status bar: clock, battery and island</string>
     <string name="planet_control">Control</string>
@@ -23,7 +23,7 @@
     <string name="atmosphere_solid_line">Easier to read, and lighter on the battery</string>
     <string name="atmosphere_lock">Lock screen</string>
     <string name="atmosphere_always_on_line">Time and alerts while the screen is off</string>
-    <string name="atmosphere_aod_look">Always-on style</string>
+    <string name="atmosphere_aod_look">Always-On Display style</string>
     <string name="atmosphere_charging">Charging eclipse</string>
     <string name="atmosphere_charging_line">Shows when you plug the phone in</string>
     <string name="shortcut_start">Left shortcut</string>

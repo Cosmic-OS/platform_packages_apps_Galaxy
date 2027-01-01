@@ -6,14 +6,14 @@
 <resources>
     <string name="lock_title">Lock screen</string>
     <string name="lock_summary">Scene, clock and depth</string>
-    <string name="lock_aod_title">Always-on display</string>
+    <string name="lock_aod_title">Always-On Display</string>
     <string name="lock_aod_summary">Its face, what it tells and when it rests</string>
     <string name="lock_done">Done</string>
     <string name="lock_none">None</string>
     <string name="lock_never">Never</string>
     <string name="lock_preview">Preview. Drag the clock to move it, or use two fingers to size and turn it.</string>
     <string name="lock_side_lock">Lock screen</string>
-    <string name="lock_side_aod">Always-on</string>
+    <string name="lock_side_aod">Always-On Display</string>
     <!-- Tabs -->
     <string name="lock_tab_scene">Scene</string>
     <string name="lock_tab_clock">Clock</string>
@@ -55,7 +55,7 @@
     <string name="lock_zero">Zero before a single hour</string>
     <string name="lock_colon">Colon</string>
     <string name="lock_seconds">Seconds</string>
-    <string name="lock_seconds_line">Not on the always-on display</string>
+    <string name="lock_seconds_line">Not on the Always-On Display</string>
     <!-- Colour -->
     <string name="lock_colour">Colour</string>
     <string name="lock_colour_light">The light of the picture</string>
